@@ -39,7 +39,7 @@ const MapSection: React.FC<MapSectionProps> = ({
             marginWidth={0} 
             src={`https://maps.google.com/maps?q=${mapQuery}&t=&z=11&ie=UTF8&iwloc=&output=embed`}
             className="w-full h-full filter invert-[90%] hue-rotate-180 contrast-120"
-            title="Mapa de Atendimento São Paulo - Chaveiro Galvão"
+            title="Mapa de Atendimento São Paulo - Chaveiro VB Branco"
             loading="lazy"
           ></iframe>
         </div>

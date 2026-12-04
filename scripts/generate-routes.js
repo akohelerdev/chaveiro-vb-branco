@@ -13,12 +13,12 @@ if (!fs.existsSync(indexHtmlPath)) {
   process.exit(0);
 }
 
-const SITE_URL = 'https://chaveirogalvao.vercel.app';
+const SITE_URL = 'https://www.vbchaveiro24h.com.br';
 const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 const ROUTE_META = {
   'automotivo': {
-    title: 'Chaveiro Automotivo 24 Horas em São Paulo Capital | Chaveiro Galvão',
+    title: 'Chaveiro Automotivo 24 Horas em São Paulo Capital | Chaveiro VB Branco',
     description: 'Chaveiro automotivo 24h em São Paulo Capital. Chaves originais com garantia, abertura de veículos sem danos, chaves codificadas, canivete, presencial e reparo de ignição.',
     serviceName: 'Chaveiro Automotivo 24 Horas',
     breadcrumbName: 'Chaveiro Automotivo',
@@ -42,7 +42,7 @@ const ROUTE_META = {
     ]
   },
   'abertura-de-veiculos': {
-    title: 'Abertura de Veículos sem Danos 24 Horas em São Paulo | Chaveiro Galvão',
+    title: 'Abertura de Veículos sem Danos 24 Horas em São Paulo | Chaveiro VB Branco',
     description: 'Trancou a chave dentro do carro? Abertura técnica de veículos 24h em São Paulo Capital sem riscos na pintura, sem forçar portas e sem danos às borrachas.',
     serviceName: 'Abertura Técnica de Veículos sem Danos',
     breadcrumbName: 'Abertura de Veículos',
@@ -66,14 +66,14 @@ const ROUTE_META = {
     ]
   },
   'chaves-codificadas': {
-    title: 'Chave Codificada Automotiva Original em São Paulo Capital | Chaveiro Galvão',
+    title: 'Chave Codificada Automotiva Original em São Paulo Capital | Chaveiro VB Branco',
     description: 'Cópia e confecção de chave codificada original com garantia em São Paulo Capital. Atendimento móvel 24h para perda total ou chave reserva de todas as marcas.',
     serviceName: 'Cópia e Confecção de Chaves Codificadas',
     breadcrumbName: 'Chaves Codificadas',
     faqs: [
       {
-        q: 'Qual a diferença entre fazer a chave codificada na concessionária e com o Chaveiro Galvão?',
-        a: 'Com o Chaveiro Galvão você recebe chave original com garantia e teste na hora, sem precisar pagar guincho para levar o carro até a concessionária e com custo-benefício muito melhor.'
+        q: 'Qual a diferença entre fazer a chave codificada na concessionária e com o Chaveiro VB Branco?',
+        a: 'Com o Chaveiro VB Branco você recebe chave original com garantia e teste na hora, sem precisar pagar guincho para levar o carro até a concessionária e com custo-benefício muito melhor.'
       },
       {
         q: 'É possível fazer chave codificada se eu perdi a única chave do carro?',
@@ -90,7 +90,7 @@ const ROUTE_META = {
     ]
   },
   'chave-canivete': {
-    title: 'Chave Canivete Original com Telecomando em São Paulo | Chaveiro Galvão',
+    title: 'Chave Canivete Original com Telecomando em São Paulo | Chaveiro VB Branco',
     description: 'Cópia, confecção e conversão para chave canivete original com garantia em São Paulo Capital. Teste na hora de partida, travas e alarme para todas as marcas.',
     serviceName: 'Confecção e Cópia de Chave Canivete',
     breadcrumbName: 'Chave Canivete',
@@ -114,7 +114,7 @@ const ROUTE_META = {
     ]
   },
   'chave-presencial': {
-    title: 'Chave Presencial (Smart Key) Original em São Paulo Capital | Chaveiro Galvão',
+    title: 'Chave Presencial (Smart Key) Original em São Paulo Capital | Chaveiro VB Branco',
     description: 'Cópia e confecção de chave presencial (Start/Stop / Keyless) original com garantia em São Paulo Capital. Atendimento móvel 24h sem precisar de guincho.',
     serviceName: 'Chave Presencial / Smart Key',
     breadcrumbName: 'Chave Presencial',
@@ -138,7 +138,7 @@ const ROUTE_META = {
     ]
   },
   'motos': {
-    title: 'Chaveiro para Motos 24 Horas em São Paulo Capital | Chaveiro Galvão',
+    title: 'Chaveiro para Motos 24 Horas em São Paulo Capital | Chaveiro VB Branco',
     description: 'Chaveiro especializado em motos em São Paulo Capital. Chaves codificadas HISS, Smart Key (presença), cópias originais com garantia e abertura de baús para Honda, Yamaha, BMW e mais.',
     serviceName: 'Chaveiro Especializado em Motos',
     breadcrumbName: 'Chaveiro para Motos',
@@ -162,7 +162,7 @@ const ROUTE_META = {
     ]
   },
   'troca-de-fechaduras': {
-    title: 'Troca e Instalação de Fechaduras 24h em São Paulo Capital | Chaveiro Galvão',
+    title: 'Troca e Instalação de Fechaduras 24h em São Paulo Capital | Chaveiro VB Branco',
     description: 'Troca de fechaduras, cilindros, segredos, fechaduras tetra, multiponto e digitais em São Paulo Capital. Atendimento 24 horas para residências, apartamentos e comércios.',
     serviceName: 'Troca e Instalação de Fechaduras',
     breadcrumbName: 'Troca de Fechaduras',
@@ -186,7 +186,7 @@ const ROUTE_META = {
     ]
   },
   'fechaduras': {
-    title: 'Troca e Instalação de Fechaduras 24h em São Paulo Capital | Chaveiro Galvão',
+    title: 'Troca e Instalação de Fechaduras 24h em São Paulo Capital | Chaveiro VB Branco',
     description: 'Troca de fechaduras, cilindros, segredos, fechaduras tetra, multiponto e digitais em São Paulo Capital. Atendimento 24 horas para residências, apartamentos e comércios.',
     canonicalPath: '/troca-de-fechaduras',
     serviceName: 'Troca e Instalação de Fechaduras',
@@ -203,14 +203,14 @@ const ROUTE_META = {
     ]
   },
   'chaveiro-tatuape': {
-    title: 'Chaveiro Tatuapé 24 Horas | Chaveiro no Tatuapé SP - Chaveiro Galvão',
+    title: 'Chaveiro Tatuapé 24 Horas | Chaveiro no Tatuapé SP - Chaveiro VB Branco',
     description: 'Chaveiro Tatuapé 24 horas em São Paulo SP. Chaveiro automotivo no Tatuapé, abertura de portas e carros sem danos, cópia de chaves e atendimento perto do Shopping Tatuapé.',
     serviceName: 'Chaveiro 24 Horas no Tatuapé - São Paulo SP',
     breadcrumbName: 'Chaveiro Tatuapé',
     faqs: [
       {
         q: 'Vocês têm chaveiro no Tatuapé 24 horas aberto agora?',
-        a: 'Sim! O Chaveiro Galvão atende no Tatuapé e em toda São Paulo em regime de plantão 24 horas, inclusive de madrugada, domingos e feriados.'
+        a: 'Sim! O Chaveiro VB Branco atende no Tatuapé e em toda São Paulo em regime de plantão 24 horas, inclusive de madrugada, domingos e feriados.'
       },
       {
         q: 'Qual o raio de atendimento no Tatuapé e arredores?',
@@ -236,9 +236,9 @@ function buildRouteJsonLd(route, meta) {
       {
         '@type': 'Locksmith',
         '@id': `${SITE_URL}/#locksmith`,
-        name: 'Chaveiro Galvão 24 Horas São Paulo',
+        name: 'Chaveiro VB Branco 24 Horas São Paulo',
         url: SITE_URL,
-        telephone: '+55 11 92829-3017',
+        telephone: '+55 11 97821-8951',
         image: `${SITE_URL}/logo.png`,
         priceRange: '$$',
         address: {

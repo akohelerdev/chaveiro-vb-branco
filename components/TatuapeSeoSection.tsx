@@ -16,7 +16,7 @@ const TatuapeSeoSection: React.FC = () => {
             Chaveiro no <span className="text-brand-orange">Tatuapé - SP</span>
           </h2>
           <p className="text-gray-300 max-w-3xl mx-auto font-medium text-sm sm:text-base leading-relaxed">
-            O Chaveiro Galvão oferece atendimento móvel especializado como{' '}
+            O Chaveiro VB Branco oferece atendimento móvel especializado como{' '}
             <strong className="text-white">chaveiro Tatuapé São Paulo</strong> para residências, condomínios, comércios e veículos.
             Nossas equipes circulam pela região para atender quem busca um{' '}
             <strong className="text-white">chaveiro perto de mim no Tatuapé</strong> com rapidez, transparência no orçamento e garantia.

@@ -17,4 +17,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://chaveirogalvao.vercel.app/sitemap.xml
+Sitemap: https://www.vbchaveiro24h.com.br/sitemap.xml

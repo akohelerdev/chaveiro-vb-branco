@@ -55,7 +55,7 @@ const Footer: React.FC = () => {
     switch (activeModal) {
       case 'about':
         return {
-          title: "Sobre o Chaveiro Galvão",
+          title: "Sobre o Chaveiro VB Branco",
           content: (
             <div className="space-y-4 text-gray-700">
               <p>

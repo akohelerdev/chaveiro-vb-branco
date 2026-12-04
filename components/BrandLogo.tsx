@@ -27,7 +27,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'navbar', classN
             CHAVEIRO
           </span>
           <span className="text-lg font-black uppercase italic tracking-tight text-amber-400">
-            GALVÃO
+            VB BRANCO
           </span>
         </div>
       </div>
