@@ -35,15 +35,17 @@ const StickyBar: React.FC<StickyBarProps> = ({ whatsappMessage = COMPANY_INFO.wh
 
   return (
     <nav 
-      className={`fixed top-0 left-0 w-full z-[60] transition-all duration-300 ease-out border-b ${
+      className={`fixed top-0 left-0 w-full z-[60] transition-all duration-300 ease-out border-b overflow-hidden ${
         isScrolled
-          ? 'bg-gradient-to-r from-[#F4F1E8]/92 via-[#E6EEF7]/92 to-[#F4F1E8]/92 backdrop-blur-xl border-amber-500/35 shadow-[0_10px_30px_rgba(0,0,0,0.45)] h-[76px] sm:h-[84px]'
-          : 'bg-gradient-to-r from-[#F6F3EB]/96 via-[#E9F0F8]/96 to-[#F6F3EB]/96 backdrop-blur-md border-amber-500/40 shadow-[0_6px_24px_rgba(0,0,0,0.35)] h-[84px] sm:h-[94px]'
+          ? 'bg-gradient-to-r from-[#050F1E]/95 via-[#0B2241]/95 to-[#050F1E]/95 backdrop-blur-xl border-amber-400/35 shadow-[0_12px_35px_rgba(3,10,24,0.75)] h-[76px] sm:h-[84px]'
+          : 'bg-gradient-to-r from-[#071529]/95 via-[#0E294D]/95 to-[#071529]/95 backdrop-blur-lg border-amber-400/40 shadow-[0_8px_28px_rgba(3,10,24,0.65)] h-[84px] sm:h-[94px]'
       }`}
     >
-      {/* Metallic edge highlight line top and bottom */}
-      <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#0B2241]/25 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-500/60 to-transparent pointer-events-none" />
+      {/* Ambient glow and metallic edge highlight lines */}
+      <div className="absolute -top-12 left-1/4 w-96 h-24 bg-blue-500/20 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-12 right-1/4 w-80 h-24 bg-amber-500/15 blur-3xl pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/40 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 flex justify-between items-center h-full relative z-10">
         
@@ -58,23 +60,23 @@ const StickyBar: React.FC<StickyBarProps> = ({ whatsappMessage = COMPANY_INFO.wh
             <a 
               href="/"
               onClick={(e) => handleNav(e, ROUTES.HOME)} 
-              className="px-3.5 py-2 rounded-xl text-[#0B2241] hover:text-amber-700 font-black text-xs uppercase tracking-widest transition-all hover:bg-[#0B2241]/5 active:scale-95 flex items-center gap-2"
+              className="px-3.5 py-2 rounded-xl text-white/90 hover:text-amber-400 font-black text-xs uppercase tracking-widest transition-all hover:bg-white/10 active:scale-95 flex items-center gap-2"
             >
-              <Home className="w-4 h-4 text-amber-600" /> Home
+              <Home className="w-4 h-4 text-amber-400" /> Home
             </a>
             <a 
               href={ROUTES.AUTOMOTIVO}
               onClick={(e) => handleNav(e, ROUTES.AUTOMOTIVO)} 
-              className="px-3.5 py-2 rounded-xl text-[#0B2241] hover:text-amber-700 font-black text-xs uppercase tracking-widest transition-all hover:bg-[#0B2241]/5 active:scale-95 flex items-center gap-2"
+              className="px-3.5 py-2 rounded-xl text-white/90 hover:text-amber-400 font-black text-xs uppercase tracking-widest transition-all hover:bg-white/10 active:scale-95 flex items-center gap-2"
             >
-              <Car className="w-4 h-4 text-amber-600" /> Automotivo
+              <Car className="w-4 h-4 text-amber-400" /> Automotivo
             </a>
             <a 
               href={ROUTES.TROCA_FECHADURAS}
               onClick={(e) => handleNav(e, ROUTES.TROCA_FECHADURAS)} 
-              className="px-3.5 py-2 rounded-xl text-[#0B2241] hover:text-amber-700 font-black text-xs uppercase tracking-widest transition-all hover:bg-[#0B2241]/5 active:scale-95 flex items-center gap-2"
+              className="px-3.5 py-2 rounded-xl text-white/90 hover:text-amber-400 font-black text-xs uppercase tracking-widest transition-all hover:bg-white/10 active:scale-95 flex items-center gap-2"
             >
-              <Wrench className="w-4 h-4 text-amber-600" /> Fechaduras
+              <Wrench className="w-4 h-4 text-amber-400" /> Fechaduras
             </a>
           </div>
         </div>
@@ -83,7 +85,7 @@ const StickyBar: React.FC<StickyBarProps> = ({ whatsappMessage = COMPANY_INFO.wh
         <div className="flex items-center gap-2 sm:gap-3">
           <a 
             href={`tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`} 
-            className="flex items-center gap-2 bg-[#0B2241] hover:bg-[#13325C] text-amber-300 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-black text-xs border border-amber-400/50 hover:border-amber-400 shadow-[0_4px_14px_rgba(11,34,65,0.2)] uppercase tracking-widest transition-all active:scale-95"
+            className="flex items-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-md text-amber-300 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-black text-xs border border-amber-400/50 hover:border-amber-400 shadow-[0_4px_18px_rgba(0,0,0,0.3)] uppercase tracking-widest transition-all active:scale-95"
             aria-label="Ligar para o chaveiro"
           >
             <Phone className="w-4 h-4 text-amber-400 fill-amber-400/20" />
