@@ -13,11 +13,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'navbar', classN
   // Fallback vector in case network image fails to load
   const fallbackVector = (
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
-      <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-dark via-amber-500 to-brand-blue p-[1.5px] shadow-[0_0_20px_rgba(37,99,235,0.35)] flex-shrink-0">
+      <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-amber-500 to-red-700 p-[1.5px] shadow-[0_0_20px_rgba(220,38,38,0.35)] flex-shrink-0">
         <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center relative overflow-hidden">
           <Key className="w-5 h-5 text-amber-400 transform -rotate-45" />
-          <div className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 bg-amber-500 rounded-full flex items-center justify-center shadow-[0_0_8px_rgba(245,158,11,0.8)]">
-            <Zap className="w-2 h-2 text-slate-950 fill-slate-950" />
+          <div className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 bg-red-600 rounded-full flex items-center justify-center shadow-[0_0_8px_rgba(220,38,38,0.8)]">
+            <Zap className="w-2 h-2 text-white fill-white" />
           </div>
         </div>
       </div>
@@ -27,7 +27,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'navbar', classN
             CHAVEIRO
           </span>
           <span className="text-lg font-black uppercase italic tracking-tight text-amber-400">
-            VB BRANCO
+            PRIME
           </span>
         </div>
       </div>
@@ -41,13 +41,13 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'navbar', classN
   if (variant === 'footer') {
     return (
       <div className={`flex flex-col items-center select-none ${className}`}>
-        <img
-          src={COMPANY_INFO.logo}
+        <img 
+          src={COMPANY_INFO.logo} 
           alt={COMPANY_INFO.name}
-          width="260"
-          height="90"
+          width="160"
+          height="120"
           onError={() => setImgError(true)}
-          className="h-20 sm:h-24 w-auto object-contain filter drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] hover:scale-105 transition-transform duration-300"
+          className="h-24 sm:h-28 w-auto object-contain filter drop-shadow-[0_4px_25px_rgba(0,0,0,0.6)] hover:scale-105 transition-transform duration-300"
           loading="lazy"
           decoding="async"
         />
@@ -57,16 +57,18 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'navbar', classN
 
   // Default navbar variant
   return (
-    <div className={`flex items-center gap-2.5 sm:gap-3 select-none ${className}`}>
-      <img
-        src={COMPANY_INFO.logo}
-        alt={COMPANY_INFO.name}
-        width="160"
-        height="54"
-        onError={() => setImgError(true)}
-        className="h-10 sm:h-12 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] hover:scale-105 transition-transform duration-200"
-        decoding="async"
-      />
+    <div className={`flex items-center select-none ${className}`}>
+      <div className="relative flex-shrink-0 group">
+        <img 
+          src={COMPANY_INFO.logo} 
+          alt={COMPANY_INFO.name}
+          width="80"
+          height="56"
+          onError={() => setImgError(true)}
+          className="relative h-12 sm:h-14 w-auto object-contain filter drop-shadow-[0_4px_16px_rgba(245,158,11,0.35)] group-hover:scale-105 transition-transform duration-200"
+          decoding="async"
+        />
+      </div>
     </div>
   );
 };

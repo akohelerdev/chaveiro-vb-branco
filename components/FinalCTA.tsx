@@ -13,34 +13,38 @@ const FinalCTA: React.FC = () => {
     const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(COMPANY_INFO.whatsappMessage)}`;
 
   return (
-    <section className="py-20 bg-gradient-to-r from-brand-orange via-orange-400 to-amber-500 text-white text-center">
-      <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-sm">
-          Não espere — resolva agora.
-        </h2>
-        <p className="text-xl md:text-2xl mb-10 font-medium opacity-90">
-          Atendimento imediato por WhatsApp ou ligação.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a
-            href={whatsappLink}
-            data-whatsapp={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto bg-[#25D366] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl hover:bg-green-600 transition-colors flex items-center justify-center gap-2"
-          >
-            <WhatsAppIcon className="w-6 h-6 fill-current" />
-            CHAMAR NO WHATSAPP
-          </a>
+    <section className="py-24 bg-transparent text-center relative overflow-hidden">
+      <div className="container mx-auto px-4 max-w-4xl relative z-10">
+        <div className="bg-slate-950/70 border border-white/5 rounded-[2.5rem] p-12 md:p-16 backdrop-blur-md shadow-[0_0_60px_rgba(245,158,11,0.15)] relative overflow-hidden">
+          {/* Top subtle neon line */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-[2px] bg-gradient-to-r from-transparent via-brand-orange to-transparent" />
           
-          <a
-            href={`tel:+55${COMPANY_INFO.phone.replace(/\D/g, '')}`}
-            className="w-full sm:w-auto bg-brand-dark/20 backdrop-blur-sm border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
-          >
-            <Phone className="w-6 h-6" />
-            LIGAR AGORA
-          </a>
+          <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight mb-4 text-shadow-neon">
+            Solução Imediata
+          </h2>
+          <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-xl mx-auto font-medium leading-relaxed">
+            Nossos especialistas estão de plantão. Atendimento emergencial rápido, seguro e com alta tecnologia em São Paulo capital.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto bg-[#25D366] text-white px-8 py-5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-[0_10px_25px_rgba(37,211,102,0.3)] hover:bg-green-600 transition-all flex items-center justify-center gap-3"
+            >
+              <WhatsAppIcon className="w-5 h-5 fill-current" />
+              CHAMAR NO WHATSAPP
+            </a>
+            
+            <a
+              href={`tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`}
+              className="w-full sm:w-auto bg-white/5 border-2 border-white/10 hover:border-brand-orange/40 hover:bg-white/10 text-white px-8 py-5 rounded-2xl font-black text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-3 backdrop-blur-md"
+            >
+              <Phone className="w-5 h-5 text-brand-orange" />
+              LIGAR AGORA
+            </a>
+          </div>
         </div>
       </div>
     </section>

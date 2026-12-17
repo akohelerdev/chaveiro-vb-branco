@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { PhoneCall, MapPinned, Wrench, CheckCircle } from 'lucide-react';
 
 const HowItWorks: React.FC = () => {
@@ -11,38 +11,36 @@ const HowItWorks: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-brand-slate text-white relative overflow-hidden">
-        {/* Background Texture */}
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(#4b5563 1px, transparent 1px)", backgroundSize: "32px 32px" }}></div>
-
+    <section className="py-24 bg-transparent text-white relative overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl relative z-10">
           <div className="text-center mb-16">
-             <h2 className="text-3xl md:text-5xl font-bold mb-4">Como Funciona</h2>
-             <p className="text-gray-400">Processo simples e transparente para sua emergência.</p>
+             <h2 className="text-3xl md:text-5xl font-black mb-4 uppercase tracking-tight">Como Funciona</h2>
+             <p className="text-gray-400 font-medium">Processo simples, ágil e totalmente monitorado para sua segurança.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
             {/* Connecting Line (Desktop) */}
-            <div className="hidden md:block absolute top-12 left-0 w-full h-1 bg-gray-700 -z-10 transform -translate-y-1/2" />
+            <div className="hidden md:block absolute top-12 left-0 w-full h-[2px] bg-white/5 -z-10 transform -translate-y-1/2" />
 
             {steps.map((step, index) => (
-              <motion.div
+              <m.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50, y: 30, scale: 0.88 }}
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, delay: index * 0.14, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -8, scale: 1.06, transition: { type: 'spring', stiffness: 320, damping: 18 } }}
                 className="flex flex-col items-center text-center group"
               >
-                <div className="w-24 h-24 bg-brand-dark rounded-full border-4 border-gray-700 flex items-center justify-center mb-6 shadow-xl group-hover:border-brand-orange transition-colors z-10 relative">
+                <div className="w-24 h-24 bg-slate-950/80 rounded-full border-2 border-white/15 flex items-center justify-center mb-6 shadow-2xl group-hover:border-brand-orange hover:shadow-[0_0_25px_rgba(245,158,11,0.25)] transition-all z-10 relative">
                   <step.icon className="w-10 h-10 text-white" />
-                  <div className="absolute -top-2 -right-2 w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center font-bold text-sm">
+                  <div className="absolute -top-1 -right-1 w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center font-black text-slate-950 text-sm shadow-[0_0_10px_rgba(245,158,11,0.5)]">
                     {index + 1}
                   </div>
                 </div>
-                <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                <p className="text-gray-400 text-sm max-w-[150px]">{step.desc}</p>
-              </motion.div>
+                <h3 className="text-xl font-black uppercase tracking-tight mb-2 text-white">{step.title}</h3>
+                <p className="text-gray-400 text-sm font-medium max-w-[170px]">{step.desc}</p>
+              </m.div>
             ))}
           </div>
         </div>

@@ -5,9 +5,9 @@ export interface ServiceItem {
   title: string;
   items: string[];
   image: string;
-  images?: string[];
   icon: LucideIcon;
   whatsappMessage: string;
+  link?: string;
 }
 
 export interface Testimonial {

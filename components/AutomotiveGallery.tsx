@@ -1,5 +1,6 @@
 import React from 'react';
 import GalleryCarousel from './GalleryCarousel';
+import { PRIME_GALLERY_ODD, PRIME_GALLERY_EVEN } from '../data';
 
 interface AutomotiveGalleryProps {
   title?: string;
@@ -11,6 +12,7 @@ export const AutomotiveGallery: React.FC<AutomotiveGalleryProps> = ({
   subtitle = "TECNOLOGIA E PRECISÃO EM CADA ATENDIMENTO"
 }) => {
   const galleryImages1 = [
+    ...PRIME_GALLERY_ODD,
     "/assets/aistudio/chaveiro__14__81843189.webp",
     "/assets/aistudio/chaveiro__15__dda6cb28.webp",
     "/assets/aistudio/chaveiro__13__366ecc04.webp",
@@ -22,6 +24,7 @@ export const AutomotiveGallery: React.FC<AutomotiveGalleryProps> = ({
   ];
 
   const galleryImages2 = [
+    ...PRIME_GALLERY_EVEN,
     "/assets/aistudio/chave_codificada_61bbf99e.webp",
     "/assets/aistudio/chaveiro_automotivo_d128a69e.webp",
     "/assets/aistudio/chaveiro_perto_de_mim_810bc103.webp",

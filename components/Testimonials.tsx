@@ -1,17 +1,16 @@
-
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Star, Check, ChevronRight } from 'lucide-react';
-// Fix: Import Testimonial type from types.ts instead of data.ts
-import { TESTIMONIALS } from '../data';
+import React, { useState, useRef, useEffect } from 'react';
+import { m } from 'framer-motion';
+import { Star, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { TESTIMONIALS, COMPANY_INFO } from '../data';
 import { Testimonial as TestimonialType } from '../types';
 
 const GoogleIcon = () => (
-  <div className="w-14 h-14 bg-white rounded-xl shadow-lg flex items-center justify-center flex-shrink-0 border border-gray-100">
-    <svg viewBox="0 0 24 24" className="w-8 h-8">
-      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-    </svg>
-  </div>
+  <svg viewBox="0 0 24 24" className="w-10 h-10 md:w-12 md:h-12 shadow-sm rounded-lg">
+    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-1 .67-2.26 1.07-3.71 1.07-2.87 0-5.3-1.94-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+    <path fill="#FBBC05" d="M5.84 14.11c-.22-.67-.35-1.39-.35-2.11s.13-1.44.35-2.11V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.83z" />
+    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.83c.86-2.59 3.3-4.51 6.16-4.51z" />
+  </svg>
 );
 
 interface TestimonialsProps {
@@ -20,83 +19,215 @@ interface TestimonialsProps {
   className?: string;
 }
 
-const Testimonials: React.FC<TestimonialsProps> = ({ isDark = false, data = TESTIMONIALS, className = 'py-16 md:py-24' }) => {
+const Testimonials: React.FC<TestimonialsProps> = ({ isDark = true, data = TESTIMONIALS, className = "py-20 md:py-24" }) => {
+  const [visibleCount, setVisibleCount] = useState(4);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [isMouseDown, setIsMouseDown] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  const visibleData = data.slice(0, visibleCount);
+  const hasMore = data.length > visibleCount;
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && visibleCount < data.length) {
+          setVisibleCount(data.length);
+        }
+      },
+      { rootMargin: '0px 200px 0px 0px', threshold: 0.1 }
+    );
+
+    const current = sentinelRef.current;
+    if (current) observer.observe(current);
+
+    return () => {
+      if (current) observer.unobserve(current);
+    };
+  }, [visibleCount, data.length]);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const { current } = scrollRef;
+      const scrollAmount = current.clientWidth * 0.75;
+      current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!scrollRef.current) return;
+    setIsMouseDown(true);
+    setStartX(e.pageX - scrollRef.current.offsetLeft);
+    setScrollLeft(scrollRef.current.scrollLeft);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isMouseDown || !scrollRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    setIsMouseDown(false);
+  };
+
   return (
-    <section id="testimonials" className={`${className} ${isDark ? 'bg-transparent' : 'bg-gray-50'} scroll-mt-28 overflow-hidden`}>
-      <div className="container mx-auto px-4 max-w-7xl">
+    <section id="testimonials" className={`bg-transparent scroll-mt-28 relative select-none ${className}`}>
+      <div className="container mx-auto px-4 max-w-7xl relative z-10">
         
         {/* Header no estilo Google */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="flex items-start gap-5">
-            <GoogleIcon />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex items-start gap-4 sm:gap-5">
+            <div className="bg-white p-2 rounded-2xl shadow-lg border border-white/10 flex-shrink-0">
+              <GoogleIcon />
+            </div>
             <div>
-              <h2 className={`text-3xl md:text-5xl font-black ${isDark ? 'text-white' : 'text-brand-slate'} tracking-tight mb-2`}>
-                AVALIAÇÕES NO GOOGLE
+              <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight mb-2 uppercase">
+                Avaliações Google
               </h2>
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex text-brand-orange">
-                  {[1, 2, 3, 4, 5].map(i => <Star key={i} fill="currentColor" className="w-5 h-5" />)}
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <div className="flex text-[#FBBC05]">
+                  {[1, 2, 3, 4, 5].map(i => <Star key={i} fill="currentColor" className="w-4 h-4 sm:w-5 sm:h-5 filter drop-shadow-[0_0_4px_rgba(251,188,5,0.2)]" />)}
                 </div>
-                <span className={`text-lg font-black ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>5.0/5.0</span>
-                <span className="bg-[#E8F0FE] text-[#1967D2] text-[10px] font-black px-3 py-1 rounded-full uppercase">Excelência no Google</span>
+                <span className="text-base sm:text-lg font-black text-gray-300">5.0 / 5.0</span>
+                <div className="bg-brand-blue/10 text-brand-blue text-[9px] md:text-[10px] font-black px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full uppercase tracking-widest border border-brand-blue/20">
+                  Empresa Recomendada em São Paulo Capital
+                </div>
               </div>
             </div>
           </div>
-          
-          <div className="text-gray-500 font-black text-[10px] tracking-[0.2em] uppercase">Deslize para ver mais</div>
         </div>
 
         {/* Carrossel de Cards */}
-        <div className="flex gap-6 overflow-x-auto hide-scrollbar pb-8 px-2 -mx-2 snap-x">
-          {data.map((t, i) => {
-            const initials = t.name.split(' ').map(n => n[0]).join('').toUpperCase();
-            const timeAgo = i === 0 ? '1 semana atrás' : i === 1 ? '2 semanas atrás' : i === 2 ? '3 semanas atrás' : '1 mês atrás';
-            const count = (i + 1) * 3;
+        <div 
+          ref={scrollRef}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUpOrLeave}
+          onMouseLeave={handleMouseUpOrLeave}
+          className={`flex items-start gap-6 overflow-x-auto hide-scrollbar pb-6 px-1 rounded-3xl snap-x ${
+            isMouseDown ? 'cursor-grabbing scroll-auto' : 'cursor-grab scroll-smooth'
+          }`}
+          style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
+        >
+          {visibleData.map((t, i) => {
+            const initials = t.name.split(' ').filter(Boolean).slice(0, 2).map(n => n[0]).join('').toUpperCase();
+            const bgColors = ['bg-orange-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500'];
             
             return (
-              <motion.div
+              <m.div
                 key={t.id}
-                whileHover={{ y: -5 }}
-                className="flex-shrink-0 w-[300px] md:w-[450px] bg-white p-8 rounded-[2.5rem] shadow-xl border border-gray-100 flex flex-col snap-start h-full"
+                whileHover={{ y: -4 }}
+                className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-[380px] bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-100 shadow-xl flex flex-col snap-start relative hover:shadow-2xl transition-all duration-300"
               >
-                <div className="flex items-start justify-between mb-6">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-[#1967D2] rounded-full flex items-center justify-center font-black text-white text-xl">{initials}</div>
-                    <div>
-                      <h4 className="font-black text-lg leading-tight text-brand-slate">{t.name}</h4>
-                      <p className="text-gray-400 text-xs font-bold uppercase tracking-wider">• {count} avaliações</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="flex text-brand-orange">{[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 fill-current" />)}</div>
-                  <span className="text-gray-400 text-xs font-bold uppercase tracking-wider">{timeAgo}</span>
+                {/* Estrelas - Desktop */}
+                <div className="absolute top-6 sm:top-8 right-6 sm:right-8 hidden md:flex text-brand-orange gap-0.5">
+                   {[1, 2, 3, 4, 5].map(star => <Star key={star} fill="currentColor" className="w-4 h-4 filter drop-shadow-[0_0_3px_rgba(245,158,11,0.4)]" />)}
                 </div>
 
-                <p className="text-gray-600 text-sm font-medium leading-relaxed mb-8 flex-grow">
-                  {t.text}
-                </p>
-                
-                <div className="mt-auto pt-8 border-t border-gray-100">
-                  <div className="flex gap-4">
-                    <div className="w-10 h-10 bg-gray-50 rounded-full border border-gray-200 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                       <span className="text-[10px] font-black text-brand-orange">VB</span>
-                    </div>
-                    <div>
-                       <div className="flex items-center gap-2 mb-1">
-                         <h5 className="font-black text-xs text-brand-slate">Chaveiro VB (Proprietário)</h5>
-                         <span className="text-gray-400 text-[10px] font-bold">{timeAgo}</span>
-                       </div>
-                       <p className="text-gray-500 text-xs font-medium italic leading-relaxed">
-                         Obrigado pela avaliação positiva! Ficamos felizes em ajudar. Conte conosco sempre que precisar!
-                       </p>
-                    </div>
+                <div className="flex items-center gap-3 sm:gap-4 mb-3">
+                  {/* Avatar */}
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0 ${bgColors[i % bgColors.length]}`}>
+                    {initials}
+                  </div>
+
+                  {/* Nome e Info */}
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-bold text-[#111827] text-base sm:text-lg leading-tight truncate">
+                      {t.name}
+                    </h4>
+                    <span className="text-[11px] text-gray-500 font-medium">
+                      • {Math.floor(Math.random() * 15) + 1} avaliações
+                    </span>
                   </div>
                 </div>
-              </motion.div>
+
+                <div className="flex items-center gap-2 mb-6">
+                  <div className="flex text-[#FBBC05]">
+                    {[1, 2, 3, 4, 5].map(star => <Star key={star} fill="currentColor" stroke="none" className="w-3.5 h-3.5" />)}
+                  </div>
+                  <span className="text-[11px] text-gray-400 font-bold uppercase tracking-tight">
+                    {i % 5 === 0 ? 'há 2 semanas' : i % 3 === 0 ? 'há 1 semana' : 'há 3 semanas'}
+                  </span>
+                </div>
+
+                {/* Conteúdo do Depoimento */}
+                <div className="mb-3">
+                   <p className="text-[#374151] text-sm md:text-base leading-relaxed font-medium">
+                     {t.text}
+                   </p>
+                </div>
+
+                {/* Resposta do Proprietário (Estilo Google) */}
+                {t.ownerReply && (
+                  <div className="pt-1 mb-3">
+                    <div className="bg-gray-50 rounded-2xl p-3.5 sm:p-4 border border-gray-100">
+                      <div className="flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-full bg-white border border-gray-200 p-1 flex items-center justify-center overflow-hidden flex-shrink-0">
+                          <img 
+                            src={COMPANY_INFO.logo} 
+                            alt={COMPANY_INFO.name} 
+                            className="w-full h-full object-contain"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                        <div className="flex flex-col">
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-[11px] font-black text-[#111827] uppercase tracking-tight">Resposta do Proprietário</p>
+                            <div className="w-1 h-1 bg-gray-300 rounded-full" />
+                            <p className="text-[10px] text-gray-400 font-bold">
+                              {i % 5 === 0 ? 'há 2 semanas' : i % 3 === 0 ? 'há 1 semana' : 'há 3 semanas'}
+                            </p>
+                          </div>
+                          <p className="text-xs sm:text-[13px] text-[#4B5563] font-medium leading-relaxed mt-1">
+                            {t.ownerReply}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
+                {/* Footer do Card */}
+                <div className="pt-3 sm:pt-4 border-t border-gray-100 flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-[#10B981] font-black text-[9px] md:text-[10px] uppercase tracking-widest">
+                    <div className="bg-[#10B981]/10 p-1 rounded-full">
+                      <Check className="w-2.5 h-2.5 md:w-3 md:h-3 stroke-[4px]" />
+                    </div>
+                    Verificado
+                  </div>
+                  <div className="w-6 h-6 bg-white/5 rounded-full flex items-center justify-center">
+                    <ChevronRight className="w-3 h-3 text-gray-500" />
+                  </div>
+                </div>
+              </m.div>
             );
           })}
+
+          {hasMore && (
+            <div
+              ref={sentinelRef}
+              className="flex-shrink-0 w-[260px] sm:w-[300px] bg-slate-950/40 p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-dashed border-white/10 flex flex-col items-center justify-center snap-start text-center"
+            >
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange mb-3 sm:mb-4 animate-pulse">
+                <Star className="w-7 h-7 sm:w-8 sm:h-8 fill-brand-orange" />
+              </div>
+              <h4 className="font-black text-white text-base sm:text-lg mb-2 uppercase italic tracking-tight">
+                Carregando mais avaliações...
+              </h4>
+              <p className="text-gray-400 text-xs px-2 sm:px-4">
+                Role para ver mais avaliações reais de clientes no Google
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>

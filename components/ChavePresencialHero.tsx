@@ -9,7 +9,7 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export const ChavePresencialHero: React.FC = () => {
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site e preciso de um serviço de chaveiro para minha chave presencial.")}`;
+  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro para minha chave presencial.")}`;
   const phoneLink = `tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`;
   
   const bgImage = "/assets/aistudio/chaveiro_automotivo_d128a69e.webp";

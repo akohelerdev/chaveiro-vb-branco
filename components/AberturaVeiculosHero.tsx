@@ -9,7 +9,7 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export const AberturaVeiculosHero: React.FC = () => {
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site e preciso de um serviço de chaveiro para abertura.")}`;
+  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro para abertura.")}`;
   const bgImage = "/assets/aistudio/trancado_para_fora_1_36efac53.webp";
 
   return (
@@ -34,12 +34,12 @@ export const AberturaVeiculosHero: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[7.5rem] font-normal leading-[0.88] tracking-tight uppercase mb-4 select-none drop-shadow-[0_4px_25px_rgba(0,0,0,0.85)]">
+            <h1 className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[7.5rem] font-normal leading-[0.9] tracking-tight uppercase mb-4 select-none drop-shadow-[0_4px_25px_rgba(0,0,0,0.85)]">
               <span className="block text-[#FAF2E6]">
-                ABERTURA DE CARROS 24H
+                ABERTURA DE CARROS
               </span>
               <span className="block text-[#E1A639]">
-                {COMPANY_INFO.city.toUpperCase()}
+                24H • {COMPANY_INFO.city.toUpperCase()}
               </span>
             </h1>
 
@@ -58,8 +58,8 @@ export const AberturaVeiculosHero: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col items-start gap-3"
           >
-            <p className="text-gray-200 text-sm sm:text-base md:text-lg max-w-xl font-medium leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] mb-1">
-              Trancou a chave dentro do carro ou no porta-malas? Abrimos seu veículo sem danificar a fechadura, sem riscar a pintura e sem amassar a porta. Atendimento de emergência rápido no seu endereço.
+            <p className="text-gray-200 text-sm sm:text-base md:text-lg max-w-2xl font-medium leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] mb-1">
+              Trancou a chave no carro ou no porta-malas? Abrimos seu veículo sem danificar a fechadura, pintura ou porta, direto no seu endereço.
             </p>
             {[
               { icon: '🔓', text: 'Sem danificar' },

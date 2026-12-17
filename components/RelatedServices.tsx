@@ -62,7 +62,7 @@ export const RelatedServices: React.FC<RelatedServicesProps> = ({ currentPath })
             Soluções Completas em São Paulo Capital
           </span>
           <h2 id="related-services-heading" className="text-2xl sm:text-3xl font-black uppercase text-white tracking-tight">
-            Outros Serviços do <span className="text-brand-orange">Chaveiro VB Branco</span>
+            Outros Serviços da <span className="text-brand-orange">Chaveiro VB</span>
           </h2>
         </div>
 

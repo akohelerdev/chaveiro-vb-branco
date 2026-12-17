@@ -14,7 +14,7 @@ import {
   Film,
   Camera
 } from 'lucide-react';
-import { COMPANY_INFO, GALLERY_IMAGES, ROUTES, navigateTo } from '../data';
+import { COMPANY_INFO, GALLERY_IMAGES, ROUTES } from '../data';
 import { BRAND_LANDING_PAGES, BrandLandingConfig } from '../brandLandingData';
 import HeroPhotoCard from './HeroPhotoCard';
 import { AmbientGridBackground } from './ui/AmbientGridBackground';
@@ -64,7 +64,7 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
           src="/assets/aistudio/chaveiro_agora_88cbcb07.webp"
           alt=""
           className="absolute inset-0 w-full h-full object-cover z-0"
-          {...({ fetchpriority: 'high' } as any)}
+          fetchpriority="high"
           decoding="async"
           width="1280"
           height="800"
@@ -189,7 +189,7 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
           </div>
         }
       >
-        <Testimonials isDark={true} data={brand.testimonials} className="pt-10 pb-8" />
+        <Testimonials data={brand.testimonials} className="pt-10 pb-8" />
       </Suspense>
 
       {/* SERVIÇOS DE INTENÇÃO COMERCIAL (SERVICE INTENT) */}
@@ -199,7 +199,7 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
             SERVIÇOS ESPECIALIZADOS PARA {brand.name.toUpperCase()}
           </p>
           <h2 className="text-3xl sm:text-4xl font-black uppercase italic text-white">
-            SOLUÇÃO COMPLETA PARA CHAVE {brand.name.toUpperCase()} EM SÃO PAULO
+            SOLUÇÃO COMPLETA PARA CHAVE {brand.name.toUpperCase()}
           </h2>
           <p className="mt-3 text-gray-300 text-sm sm:text-base">
             Atendimento móvel para abertura sem danos e estrutura especializada para codificação, programação de chave presencial, perda total e chave reserva sem depender de concessionária.
@@ -419,10 +419,6 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
               <a
                 key={item.id}
                 href={item.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateTo(item.path);
-                }}
                 className="inline-flex items-center gap-1.5 bg-white/5 hover:bg-brand-orange hover:text-brand-slate border border-white/15 hover:border-brand-orange text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all"
               >
                 Chaveiro {item.name}
@@ -431,10 +427,6 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
             ))}
             <a
               href={ROUTES.AUTOMOTIVO}
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo(ROUTES.AUTOMOTIVO);
-              }}
               className="inline-flex items-center gap-1.5 bg-black/50 hover:border-brand-orange border border-white/15 text-gray-200 hover:text-brand-orange font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all"
             >
               Ver Todos os Serviços Automotivos

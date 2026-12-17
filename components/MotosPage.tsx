@@ -25,7 +25,7 @@ const MotosPage: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site e preciso de um serviço de chaveiro automotivo.")}`;
+  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro automotivo.")}`;
   const phoneLink = `tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`;
   
   const bgImage = "/assets/aistudio/chaveiro_para_motos_2578faaa.webp";
@@ -152,7 +152,7 @@ const MotosPage: React.FC = () => {
       </section>
 
       <EmergencyLockoutBanner 
-        customMessage="Olá, vim do site e preciso de um serviço de chaveiro automotivo."
+        customMessage="Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro automotivo."
       />
 
       {/* MAIN GRID */}

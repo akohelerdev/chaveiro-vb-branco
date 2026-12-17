@@ -171,7 +171,7 @@ const GalleryCarousel: React.FC<GalleryCarouselProps> = ({
         onClick={() => takeControl()}
         className={`flex gap-4 overflow-x-auto hide-scrollbar py-2 px-1 rounded-2xl ${
           isMouseDown
-            ? 'scroll-auto snap-none cursor-grabbing'
+            ? 'cursor-grabbing scroll-auto snap-none'
             : userControlled
               ? 'snap-x snap-mandatory scroll-smooth cursor-grab'
               : 'scroll-auto cursor-pointer'

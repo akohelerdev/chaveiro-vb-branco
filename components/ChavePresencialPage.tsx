@@ -4,7 +4,7 @@ import {
   Phone, ShieldCheck, Car, Wrench, 
   Check, Key, Zap
 } from 'lucide-react';
-import { COMPANY_INFO, PRESENCIAL_TESTIMONIALS, GALLERY_IMAGES, PRESENCIAL_FAQ_ITEMS } from '../data';
+import { COMPANY_INFO, PRESENCIAL_TESTIMONIALS, GALLERY_IMAGES_ALT, PRESENCIAL_FAQ_ITEMS } from '../data';
 import Testimonials from './Testimonials';
 import GalleryCarousel from './GalleryCarousel';
 import EmergencyLockoutBanner from './EmergencyLockoutBanner';
@@ -28,7 +28,7 @@ const ChavePresencialPage: React.FC = () => {
     const schema = {
       "@context": "https://schema.org",
       "@type": "Service",
-      "name": "Chave Presencial e Smart Key em São Paulo - SP - Chaveiro VB Branco",
+      "name": "Chave Presencial e Smart Key em São Paulo Capital - Chaveiro VB",
       "provider": {
         "@type": "LocalBusiness",
         "name": COMPANY_INFO.name,
@@ -53,10 +53,10 @@ const ChavePresencialPage: React.FC = () => {
     };
   }, []);
 
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site do Chaveiro VB Branco e preciso de um serviço de chaveiro automotivo para minha chave presencial")}`;
+  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site da Chaveiro VB e preciso de um serviço de chaveiro automotivo para minha chave presencial")}`;
   const phoneLink = `tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`;
   
-  const gallery = GALLERY_IMAGES;
+  const gallery = GALLERY_IMAGES_ALT;
 
 
   const faqItems = [
@@ -123,7 +123,7 @@ const ChavePresencialPage: React.FC = () => {
       </section>
 
       <EmergencyLockoutBanner 
-        customMessage="Olá, vim do site e preciso de um serviço de chaveiro automotivo para minha chave presencial"
+        customMessage="Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro automotivo para minha chave presencial"
       />
 
       {/* MAIN GRID */}
@@ -210,6 +210,8 @@ const ChavePresencialPage: React.FC = () => {
 
             <a 
               href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex flex-col items-center justify-center gap-1 bg-brand-orange text-brand-slate w-full py-8 rounded-[2rem] font-black text-2xl uppercase italic shadow-xl hover:bg-brand-orange/90 transition-all text-center leading-tight"
             >
               <WhatsAppIcon className="w-8 h-8 fill-brand-slate mb-1" />

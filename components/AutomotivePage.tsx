@@ -1,14 +1,17 @@
-
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, useAnimationControls } from 'framer-motion';
+import React, { useEffect } from 'react';
+import { m } from 'framer-motion';
 import { 
   Phone, ShieldCheck, Car, Wrench, 
-  Check, Key, Zap, ChevronRight, Clock, MapPin
+  Check, Key, Zap, Clock, MapPin
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { COMPANY_INFO, getOptimizedImageUrl } from '../data';
+import { COMPANY_INFO, AUTO_TESTIMONIALS, AUTOMOTIVO_FAQ_ITEMS } from '../data';
 import Testimonials from './Testimonials';
+import GalleryCarousel from './GalleryCarousel';
+import EmergencyLockoutBanner from './EmergencyLockoutBanner';
 import AutomotiveBrandsGrid from './AutomotiveBrandsGrid';
+import ComparisonTable from './ComparisonTable';
+import FAQ from './FAQ';
+import RelatedServices from './RelatedServices';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -16,212 +19,165 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const GalleryCarousel = ({ images }: { images: string[] }) => {
-  const controls = useAnimationControls();
-  const [hasInteracted, setHasInteracted] = useState(false);
-  
-  useEffect(() => {
-    if (!hasInteracted) {
-      controls.start({
-        x: [0, -1200],
-        transition: {
-          x: {
-            repeat: Infinity,
-            repeatType: "loop",
-            duration: 30,
-            ease: "linear",
-          }
-        }
-      });
-    }
-  }, [hasInteracted, controls]);
-
-  const handleInteraction = () => {
-    if (!hasInteracted) {
-      setHasInteracted(true);
-      controls.stop();
-    }
-  };
-
-  return (
-    <div className="overflow-hidden relative w-full rounded-2xl cursor-grab active:cursor-grabbing">
-      <motion.div 
-        animate={hasInteracted ? undefined : controls}
-        drag="x"
-        dragConstraints={{ right: 0, left: -(images.length * 320 - 400) }}
-        onDragStart={handleInteraction}
-        onPointerDown={handleInteraction}
-        className="flex gap-4 w-max py-4"
-      >
-        {images.map((img, i) => (
-          <div key={i} className="w-64 md:w-80 aspect-[4/3] rounded-2xl overflow-hidden flex-shrink-0 border border-white/10 shadow-md select-none">
-            <img 
-              src={getOptimizedImageUrl(img, 450, 70)} 
-              alt={`Trabalho Realizado ${i}`} 
-              className="w-full h-full object-cover pointer-events-none" 
-              draggable="false"
-              loading="lazy"
-            />
-          </div>
-        ))}
-      </motion.div>
-      <div className="absolute bottom-2 right-4 text-[10px] font-bold text-white/40 uppercase tracking-widest pointer-events-none bg-black/20 px-2 py-1 rounded-full backdrop-blur-sm">
-        {hasInteracted ? 'Navegação Manual Ativada' : 'Arraste para Controlar'}
-      </div>
-    </div>
-  );
-};
-
 const AutomotivePage: React.FC = () => {
-  const navigate = useNavigate();
   // Reforço para scroll ao topo no mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, preciso de um serviço de Chaveiro Automotivo urgente.")}`;
-  const phoneLink = `tel:+55${COMPANY_INFO.phone.replace(/\D/g, '')}`;
+  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro automotivo.")}`;
+  const phoneLink = `tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`;
   
-  const bgImage = getOptimizedImageUrl("https://ik.imagekit.io/2crdcvrzq/Chaveiro%20Mineiro%20Site/chaveiro%20proximo%20(13).jpg?updatedAt=1767660313332", 800, 50);
+  const bgImage = "/assets/aistudio/trancado_para_fora_1_36efac53.webp";
 
   const gallery1 = [
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/Screenshot_6_u6kizr.jpg?updatedAt=1766058352413",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/Screenshot_2_ufkl7f.jpg?updatedAt=1766058352519",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/IMG-20251101-WA0071_jp9vxa.jpg?updatedAt=1766058352566",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/IMG-20251101-WA0044_pfxq9q.jpg?updatedAt=1766058352404",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/IMG-20251101-WA0023_oviq9i.jpg?updatedAt=1766058352324",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/IMG-20251101-WA0121_mbc44s.jpg?updatedAt=1766058352300"
+    "/assets/prime/trabalho-02.jpg",
+    "/assets/prime/trabalho-08.jpg",
+    "/assets/prime/trabalho-10.jpg",
+    "/assets/prime/trabalho-12.jpg",
+    "/assets/prime/trabalho-01.jpg",
+    "/assets/prime/trabalho-03.jpg",
+    "/assets/prime/trabalho-05.jpg",
+    "/assets/prime/trabalho-07.jpg",
+    "/assets/prime/trabalho-11.jpg",
+    "/assets/prime/trabalho-13.jpg",
+    "/assets/aistudio/chaveiro__14__81843189.webp",
+    "/assets/aistudio/chaveiro__15__dda6cb28.webp",
+    "/assets/aistudio/chaveiro__13__366ecc04.webp",
+    "/assets/aistudio/chaveiro__12__3470a65c.webp",
+    "/assets/aistudio/chaveiro__1__a42b7bff.webp",
+    "/assets/aistudio/copia_de_chave_presen_a_e926370f.webp",
+    "/assets/aistudio/copia_de_chave_canivete_c32c3b5f.webp",
+    "/assets/aistudio/copia_de_chaves_automotivas_9257cbcc.webp"
   ];
 
   const gallery2 = [
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/Screenshot_3_cffhih.jpg?updatedAt=1766058351964",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/Screenshot_1_fkmxan.jpg?updatedAt=1766058352296",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/Screenshot_1_zefstc.jpg?updatedAt=1766058352079",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/Screenshot_2_zz03m8.jpg?updatedAt=1766058352368",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/Screenshot_3_gbok5k.jpg?updatedAt=1766058352225",
-    "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Servi%C3%A7os/IMG-20251101-WA0013_ad65sq.jpg?updatedAt=1766058352294"
+    "/assets/aistudio/chave_codificada_61bbf99e.webp",
+    "/assets/aistudio/chaveiro_automotivo_d128a69e.webp",
+    "/assets/aistudio/chaveiro_perto_de_mim_810bc103.webp",
+    "/assets/aistudio/chaveiro_por_perto_a70100ed.webp",
+    "/assets/aistudio/chaveiro_urgente_bb7a0916.webp",
+    "/assets/aistudio/telefone_de_chaveiro_3353b581.webp",
+    "/assets/aistudio/preciso_de_um_chaveiro_deb6c779.webp"
   ];
 
-  const brands = [
-    "BMW", "MERCEDES", "AUDI", "PORSCHE",
-    "VOLVO", "JEEP", "JAGUAR", "LAND ROVER",
-    "RENAULT", "TOYOTA", "HONDA", "HYUNDAI",
-    "CHEVROLET", "VOLKSWAGEN", "FIAT", "FORD",
-    "MITSUBISHI", "NISSAN", "PEUGEOT", "CITROËN",
-    "KIA", "CHERY", "BYD", "HAVAL", "ENTRE OUTRAS"
-  ];
 
   return (
     <div className="bg-[#050A15] text-white font-sans selection:bg-brand-orange selection:text-brand-slate">
       {/* HERO SECTION */}
-      <section 
-        className="relative pt-32 pb-40 px-4 md:px-8 lg:pt-44 bg-brand-slate overflow-hidden"
-        style={{
-          backgroundImage: `url("${bgImage}")`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="absolute inset-0 z-0 bg-brand-slate/85" />
+      <section className="relative pt-32 pb-12 md:pb-20 px-4 md:px-8 bg-brand-slate overflow-hidden">
+        <img 
+          src={bgImage} 
+          alt="Chaveiro Automotivo" 
+          fetchpriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        />
+        <div className="absolute inset-0 z-0 bg-brand-slate/80 backdrop-blur-[1px]" />
 
         <div className="relative z-10 max-w-7xl mx-auto text-center md:text-left">
-          <motion.div 
+          <m.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-12"
+            className="mb-4"
           >
-            <div className="inline-flex items-center gap-2 bg-brand-orange text-brand-slate text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-sm mb-6 mx-auto md:mx-0">
-              <Zap className="w-3 h-3 fill-current" /> EXPERIÊNCIA CHAVES AUTOMOTIVAS
-            </div>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl font-black italic leading-[0.85] mb-6 uppercase tracking-tighter text-white">
-              CHAVEIRO <br />
-              <span className="text-brand-orange">AUTOMOTIVO</span>
+            <h1 className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[8rem] font-normal leading-[0.88] tracking-tight uppercase mb-4 select-none drop-shadow-[0_4px_25px_rgba(0,0,0,0.85)]">
+              <span className="block text-[#FAF2E6]">
+                CHAVEIRO AUTOMOTIVO 24H
+              </span>
+              <span className="block text-[#E1A639]">
+                {COMPANY_INFO.city.toUpperCase()}
+              </span>
             </h1>
-            <div className="w-24 h-1 bg-brand-orange mb-6 mx-auto md:mx-0" />
-            <p className="text-gray-200 text-lg md:text-xl font-medium max-w-xl leading-relaxed mb-8 mx-auto md:mx-0 uppercase italic font-bold">
-              Especialistas em chaves automotivas. <br /> Atendimento ágil e seguro.
+            <p className="text-gray-200 text-base sm:text-lg md:text-xl font-medium max-w-2xl leading-relaxed mx-auto md:mx-0">
+              Carros Nacionais ou Importados | Chaves codificadas, chave canivete, chave presencial e abertura técnica sem danos no local. Plantão 24 horas.
             </p>
 
-            {/* Large Logo with Effect */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
-              className="flex justify-center md:justify-start mb-10"
-            >
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-brand-orange to-brand-blue rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                <img 
-                  src={COMPANY_INFO.logo} 
-                  alt="Chaveiro VB Logo" 
-                  className="relative h-28 sm:h-36 md:h-44 object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-                />
-              </div>
-            </motion.div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-              <motion.a
+            {/* CTA Buttons & Trust Badges from Image */}
+            <div className="mt-8 flex flex-col gap-4 max-w-md mx-auto md:mx-0 pb-4">
+              <a
                 href={whatsappLink}
-                data-whatsapp={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-5 rounded-2xl text-lg font-black shadow-lg shadow-green-500/20 hover:bg-green-600 transition-all border-b-4 border-green-700 active:border-b-0 active:translate-y-1"
+                className="flex items-center justify-center gap-4 bg-[#22C55E] text-white px-8 py-6 rounded-[2rem] text-xl font-black shadow-[0_15px_35px_rgba(34,197,94,0.4)] hover:bg-[#16a34a] transition-all hover:scale-[1.02] active:scale-[0.98] uppercase tracking-wider"
               >
-                <WhatsAppIcon className="w-6 h-6 fill-white" />
+                <WhatsAppIcon className="w-8 h-8 fill-white" />
                 WHATSAPP AGORA
-              </motion.a>
+              </a>
 
-              <motion.a
+              <a
                 href={phoneLink}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center justify-center gap-3 bg-white text-brand-slate px-8 py-5 rounded-2xl text-lg font-black shadow-lg hover:bg-gray-50 transition-all border-b-4 border-gray-300 active:border-b-0 active:translate-y-1"
+                className="flex items-center justify-center gap-4 bg-[#0F172A]/90 backdrop-blur-md border-2 border-white/10 hover:border-brand-orange/50 text-white px-8 py-6 rounded-[2rem] text-xl font-black shadow-2xl transition-all hover:bg-[#0F172A] hover:scale-[1.02] active:scale-[0.98] uppercase tracking-wider"
               >
-                <Phone className="w-6 h-6 fill-brand-slate" />
+                <Phone className="w-8 h-8 fill-brand-orange text-brand-orange" />
                 LIGAR AGORA
-              </motion.a>
+              </a>
             </div>
-
-            {/* Trust Badges */}
-            <div className="mt-12 flex flex-wrap justify-center md:justify-start gap-6 opacity-90">
-              <div className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-tight">
-                <ShieldCheck className="w-5 h-5 text-brand-green" />
-                Confiança Total
-              </div>
-              <div className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-tight">
-                <Clock className="w-5 h-5 text-brand-orange" />
-                Chegamos rápido
-              </div>
-              <div className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-tight">
-                <MapPin className="w-5 h-5 text-brand-blue" />
-                Toda SP Capital
-              </div>
-            </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
+      {/* Pulsating Gold Label - Sealing the transition */}
+      <div className="relative z-20 flex justify-center h-0 overflow-visible">
+        <div className="relative group -top-8 md:-top-10">
+          <div className="absolute -inset-1 bg-gradient-to-r from-yellow-600 via-yellow-200 to-yellow-600 rounded-lg blur opacity-40 animate-pulse"></div>
+          <span className="relative block px-8 py-3.5 bg-[#050A15] border border-yellow-500/50 rounded-xl text-yellow-500 font-black uppercase tracking-[0.3em] text-[10px] md:text-xs animate-pulse shadow-[0_0_25px_rgba(234,179,8,0.4)]">
+            Automotivo e residencial
+          </span>
+        </div>
+      </div>
+
+      {/* Full Width Trust Badges Section - Visual Divider */}
+      <section className="w-full max-w-full relative z-0 overflow-hidden h-56 sm:h-72 md:h-80 lg:h-96 group">
+        {/* Background Photo Container */}
+        <div className="absolute inset-0 z-0 bg-[#050A15] w-full h-full">
+          <img 
+            src="/assets/aistudio/Chaveiro_Automotivo_e_Residencial_e7831e4e.webp" 
+            alt="Chaveiro Automotivo e Residencial" 
+            className="w-full h-full object-cover object-center max-w-none opacity-100 block"
+            loading="lazy"
+            decoding="async"
+          />
+          {/* Smooth Vertical Transitions - UX Top */}
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#050A15]/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#050A15]/70 to-transparent" />
+        </div>
+      </section>
+
+      {/* AVALIAÇÕES GOOGLE & EMERGENCY BANNER (FULL BLEED EDGE TO EDGE) */}
+      <Testimonials isDark={true} data={AUTO_TESTIMONIALS} className="pt-6 pb-12 md:pt-10 md:pb-16" />
+
+      {/* GRADE DE MONTADORAS LOGO ABAIXO DAS AVALIAÇÕES */}
+      <AutomotiveBrandsGrid 
+        title="TODOS OS MODELOS"
+        subtitle="ATENDEMOS TODAS AS MONTADORAS"
+      />
+
+      {/* GALERIA DE FOTOS */}
+      <section className="px-4 md:px-8 max-w-7xl mx-auto py-6">
+        <GalleryCarousel title="Galeria de Serviços Automotivos" images={[...gallery1, ...gallery2]} altPrefix="Chaveiro Automotivo" />
+      </section>
+
+      <EmergencyLockoutBanner 
+        customMessage="Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro automotivo."
+      />
+
       {/* MAIN GRID */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto -mt-32 relative z-20 pb-12">
+      <section className="px-4 md:px-8 max-w-7xl mx-auto pt-8 md:pt-12 relative z-20 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* LEFT COLUMN */}
           <div className="lg:col-span-8 space-y-8">
-            <Testimonials isDark={true} />
-            
-            <div className="bg-[#0F172A] border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-xl backdrop-blur-sm relative overflow-hidden">
+            <div className="bg-[#0F172A] border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 md:p-12 shadow-xl backdrop-blur-sm relative overflow-hidden">
               <div className="relative z-10">
                 <div className="mb-8">
-                  <h2 className="text-4xl md:text-6xl font-black italic uppercase leading-[0.9] text-white">
+                  <h2 className="text-3xl sm:text-5xl md:text-6xl font-black italic uppercase leading-[0.95] text-white break-words">
                     PRECISÃO &
                   </h2>
-                  <h2 className="text-4xl md:text-6xl font-black italic uppercase leading-[0.9] text-brand-orange mb-3">
+                  <h2 className="text-3xl sm:text-5xl md:text-6xl font-black italic uppercase leading-[0.95] text-brand-orange mb-3 break-words">
                     TECNOLOGIA
                   </h2>
-                  <p className="text-lg md:text-2xl font-medium uppercase tracking-[0.1em] text-gray-400">
+                  <p className="text-sm sm:text-lg md:text-2xl font-medium uppercase tracking-[0.1em] text-gray-400">
                     PARA SEU VEÍCULO
                   </p>
                 </div>
@@ -230,19 +186,18 @@ const AutomotivePage: React.FC = () => {
                   Oferecemos socorro automotivo com agilidade para toda a região. Da abertura técnica ao conserto de chaves codificadas de alta segurança.
                 </p>
 
-                <div className="mb-12">
+                <div className="mb-4">
                   <a 
                     href={whatsappLink}
-                    data-whatsapp={whatsappLink}
-                    className="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-2xl font-black text-lg shadow-[0_8px_20px_rgba(37,211,102,0.2)] hover:scale-[1.02] transition-all"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-3 bg-[#25D366] text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-black text-base sm:text-lg shadow-[0_8px_20px_rgba(37,211,102,0.25)] hover:bg-[#20bd5a] hover:scale-[1.02] active:scale-[0.98] transition-all text-center whitespace-nowrap"
                   >
-                    <WhatsAppIcon className="w-6 h-6 fill-current" />
-                    Chamar no WhatsApp Agora
+                    <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 fill-current flex-shrink-0" />
+                    <span>Chamar no WhatsApp</span>
                   </a>
                 </div>
               </div>
-              
-              <GalleryCarousel images={gallery1} />
               
               <div className="absolute top-0 right-0 w-96 h-96 bg-brand-orange/5 blur-[120px] -z-0" />
             </div>
@@ -276,41 +231,22 @@ const AutomotivePage: React.FC = () => {
 
               <a 
                 href={whatsappLink}
-                data-whatsapp={whatsappLink}
-                className="flex items-center justify-center gap-3 bg-[#25D366] text-white w-full py-5 rounded-3xl font-black text-lg shadow-[0_8px_20px_rgba(37,211,102,0.2)] hover:scale-[1.01] transition-all relative z-10"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 bg-[#25D366] text-white w-full py-4 sm:py-5 rounded-2xl sm:rounded-3xl font-black text-base sm:text-lg shadow-[0_8px_20px_rgba(37,211,102,0.25)] hover:bg-[#20bd5a] hover:scale-[1.01] active:scale-[0.99] transition-all relative z-10 text-center"
               >
-                <WhatsAppIcon className="w-6 h-6 fill-current" />
-                Chamar no WhatsApp Agora
+                <WhatsAppIcon className="w-5 h-5 sm:w-6 sm:h-6 fill-current flex-shrink-0" />
+                <span>Chamar no WhatsApp</span>
               </a>
             </div>
-
-            <div className="bg-white rounded-[2.5rem] p-10 md:p-16 text-center text-brand-slate shadow-xl">
-              <h2 className="text-4xl md:text-6xl font-black uppercase italic mb-2 leading-none">
-                ESPECIALIDADES <br /> TÉCNICAS
-              </h2>
-              <p className="text-brand-blue font-bold text-[10px] uppercase tracking-[0.4em] mb-12">
-                ESPECIALISTAS NAS PRINCIPAIS MONTADORAS
-              </p>
-              
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-10 gap-x-6">
-                {brands.map((brand, i) => (
-                  <div key={i} className="font-black text-xl uppercase tracking-tighter">
-                    {brand}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <GalleryCarousel images={gallery2} />
-
           </div>
 
           {/* RIGHT COLUMN */}
           <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-6">
-            <motion.div 
+            <m.div 
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="bg-[#0F172A] border border-white/10 rounded-[2.5rem] p-10 shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+              className="bg-[#0F172A] border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
             >
               <div className="mb-8">
                 <span className="text-brand-orange font-black text-[10px] uppercase tracking-[0.3em] block mb-2">Atendimento Imediato</span>
@@ -320,7 +256,6 @@ const AutomotivePage: React.FC = () => {
               <div className="space-y-4">
                 <a 
                   href={whatsappLink}
-                  data-whatsapp={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-3 bg-[#25D366] text-white w-full py-6 rounded-2xl font-black text-lg uppercase italic shadow-lg hover:bg-green-600 transition-all"
@@ -341,11 +276,12 @@ const AutomotivePage: React.FC = () => {
                   {COMPANY_INFO.phone}
                 </a>
               </div>
-            </motion.div>
+            </m.div>
 
             <a 
               href={whatsappLink}
-              data-whatsapp={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex flex-col items-center justify-center gap-1 bg-brand-orange text-brand-slate w-full py-8 rounded-[2rem] font-black text-2xl uppercase italic shadow-xl hover:bg-brand-orange/90 transition-all text-center leading-tight"
             >
               <WhatsAppIcon className="w-8 h-8 fill-brand-slate mb-1" />
@@ -355,75 +291,15 @@ const AutomotivePage: React.FC = () => {
         </div>
       </section>
 
-      {/* EMERGENCY SECTION */}
-      <section className="relative w-full overflow-hidden min-h-[750px] flex py-16 px-4 md:px-16 mt-12">
-        <div 
-          className="absolute inset-0 z-0"
-          style={{ 
-            backgroundImage: `url("https://ik.imagekit.io/2crdcvrzq/1.%20CHAVEIROS/trancado%20para%20fora%201.jpg?updatedAt=1787141353377")`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-          }}
-        >
-          <div className="absolute inset-0 bg-black/30" />
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col justify-between">
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl"
-          >
-            <h2 className="text-4xl md:text-6xl font-black italic uppercase leading-[0.85] text-white mb-4 tracking-tighter">
-              FICOU TRANCADO <br />
-              <span className="text-brand-orange">PARA FORA?</span>
-            </h2>
-            <p className="text-white text-lg md:text-xl font-black uppercase italic">
-              Abertura rápida sem danos!
-            </p>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl"
-          >
-            <div className="flex flex-col gap-3 mb-10">
-              {[
-                { icon: ShieldCheck, text: "Sem danificar" },
-                { icon: Clock, text: "Chegada rápida" },
-                { icon: Zap, text: "Plantão 24h" }
-              ].map((badge, i) => (
-                <div key={i} className="flex items-center gap-3 bg-black/40 backdrop-blur-md border border-white/10 self-start px-4 py-2 rounded-full">
-                  <badge.icon className="w-4 h-4 text-brand-orange" />
-                  <span className="text-white font-black text-[10px] uppercase tracking-widest">{badge.text}</span>
-                </div>
-              ))}
-            </div>
-
-            <a 
-              href={whatsappLink}
-              data-whatsapp={whatsappLink}
-              className="inline-flex items-center justify-center gap-3 bg-[#22C55E] text-white px-10 py-5 rounded-full font-black text-xl italic uppercase shadow-[0_10px_30px_rgba(34,197,94,0.3)] hover:scale-[1.05] transition-all group"
-            >
-              <WhatsAppIcon className="w-7 h-7 fill-current" />
-              CHAMAR NO WHATSAPP <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </motion.div>
-        </div>
-      </section>
-
       {/* FOOTER INFO */}
       <section className="py-20 px-4 md:px-8 max-w-7xl mx-auto">
         <div className="bg-white/5 border border-white/5 rounded-[3rem] p-10 md:p-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
              {[
-               { label: "CONFIANÇA TOTAL", icon: ShieldCheck },
+               { label: "CHAVEIRO IDENTIFICADO", icon: ShieldCheck },
                { label: "NACIONAIS & IMPORTADOS", icon: Car },
                { label: "TÉCNICA LIMPA", icon: Wrench },
-               { label: "CÓPIA IMEDIATA", icon: Key },
+               { label: "CHEGAMOS RÁPIDO", icon: Clock },
              ].map((feat, i) => (
                <div key={i} className="flex flex-col items-center gap-4 text-center">
                   <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-brand-orange border border-white/5">
@@ -435,173 +311,12 @@ const AutomotivePage: React.FC = () => {
           </div>
         </div>
       </section>
-      <div className="container mx-auto max-w-7xl px-4 mt-20 mb-20 text-left">
-        {/* SECTION: FAQ & SEO KNOWLEDGE BASE */}
-        <div className="space-y-8">
-          {/* FAQ Section */}
-          <div className="bg-[#0F172A] border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-xl">
-            <div className="mb-12">
-              <h2 className="text-4xl md:text-6xl font-black italic uppercase leading-[0.9] text-white">
-                DÚVIDAS <br />
-                <span className="text-brand-orange">FREQUENTES</span>
-              </h2>
-              <div className="w-16 h-1 bg-brand-orange mt-4" />
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {[
-                {
-                  q: "Como funciona o chaveiro 24h?",
-                  a: "O atendimento funciona 24 horas por dia com unidade móvel. Basta entrar em contato via WhatsApp para solicitar suporte imediato em qualquer horário."
-                },
-                {
-                  q: "Como é feito o suporte de chaveiro 24h?",
-                  a: "Nossa equipe trabalha continuamente, com técnicos preparados para deslocamento rápido, garantindo atendimento emergencial sempre que necessário."
-                },
-                {
-                  q: "Atendem veículos importados 24h?",
-                  a: "Sim. Atuamos com veículos nacionais e importados, incluindo sistemas eletrônicos avançados e chaves codificadas, com suporte técnico disponível dia e noite."
-                },
-                {
-                  q: "Perdi a chave principal, o que devo fazer?",
-                  a: "Realizamos a confecção e programação eletrônica de uma nova chave compatível com o sistema do veículo utilizando equipamentos de última geração, sem depender de concessionária."
-                },
-                {
-                  q: "Como funciona o atendimento para abertura e chave?",
-                  a: "Contamos com atendimento móvel para abertura técnica sem danos em toda São Paulo Capital e estrutura especializada para codificação e programação de alta precisão."
-                },
-                {
-                  q: "Quanto tempo leva para configurar um novo controle?",
-                  a: "O tempo varia conforme o modelo e sistema do veículo, mas geralmente o serviço é realizado de forma rápida e eficiente."
-                }
-              ].map((faq, i) => (
-                <div key={i} className="group">
-                  <h3 className="text-lg font-black text-brand-orange uppercase italic mb-3 leading-tight tracking-tighter">
-                    {faq.q}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed font-medium">
-                    {faq.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <AutomotiveBrandsGrid className="py-10 px-2 sm:px-6 mb-4" />
-
-          {/* Navigation Buttons Moved Here */}
-          <div className="flex flex-wrap gap-4 justify-center py-10 mb-8 border-t border-white/5">
-            <button 
-              onClick={() => navigate('/chaves-codificadas')} 
-              className="bg-brand-orange text-brand-slate px-8 py-4 rounded-2xl font-black text-sm uppercase italic flex items-center gap-2 hover:scale-105 transition-all shadow-xl shadow-orange-500/20"
-            >
-              CHAVE CODIFICADA <ChevronRight className="w-4 h-4" />
-            </button>
-            <button 
-              onClick={() => navigate('/chaves-canivete')} 
-              className="bg-brand-orange text-brand-slate px-8 py-4 rounded-2xl font-black text-sm uppercase italic flex items-center gap-2 hover:scale-105 transition-all shadow-xl shadow-orange-500/20"
-            >
-              CHAVE CANIVETE <ChevronRight className="w-4 h-4" />
-            </button>
-            <button 
-              onClick={() => navigate('/chaves-presencial')} 
-              className="bg-brand-orange text-brand-slate px-8 py-4 rounded-2xl font-black text-sm uppercase italic flex items-center gap-2 hover:scale-105 transition-all shadow-xl shadow-orange-500/20"
-            >
-              CHAVE PRESENCIAL <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Technical Knowledge Section */}
-          <div className="bg-white/5 border border-white/5 rounded-[3rem] p-8 md:p-16">
-            <div className="max-w-4xl">
-              <div className="mb-16">
-                <span className="text-brand-orange font-black text-[10px] uppercase tracking-[0.4em] block mb-4">Inteligência Técnica</span>
-                <h2 className="text-4xl md:text-7xl font-black italic uppercase leading-[0.85] text-white tracking-tighter">
-                  CONHECIMENTO <br />
-                  ESPECIALIZADO
-                </h2>
-                <p className="text-brand-blue font-bold text-xs uppercase tracking-[0.2em] mt-4">
-                  Soluções em Chaveiro Automotivo e Chaves Codificadas
-                </p>
-              </div>
-
-              <div className="space-y-16">
-                {/* Intro Technical */}
-                <div className="prose prose-invert max-w-none text-left">
-                  <p className="text-gray-300 text-lg leading-relaxed font-medium">
-                    Se você perdeu a chave do carro ou está com a chave danificada, oferecemos suporte técnico completo para veículos nacionais e importados. Atuamos como chaveiro automotivo 24h, com tecnologia para abertura de veículos, reparo de ignição e programação de sistemas imobilizadores.
-                  </p>
-                  <p className="text-gray-400 text-base leading-relaxed mt-4">
-                    Em casos como controle do carro que não funciona ou falhas no alarme, realizamos diagnóstico preciso, incluindo troca de bateria ou nova codificação de chave automotiva.
-                  </p>
-                </div>
-
-                {/* Premium Line */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                  <div className="md:col-span-4">
-                    <h3 className="text-2xl font-black italic uppercase text-brand-orange leading-none tracking-tighter">LINHA PREMIUM</h3>
-                    <div className="h-0.5 w-full bg-brand-orange/20 mt-3" />
-                  </div>
-                  <div className="md:col-span-8 text-gray-400 text-sm leading-relaxed font-medium">
-                    Atendimento especializado para veículos de alto padrão, incluindo serviços como cópia de chave codificada, troca de bateria, programação e recuperação de sistemas digitais. Trabalhamos com modelos das principais montadoras premium, oferecendo soluções completas para falhas de reconhecimento, abertura e funcionamento da chave.
-                  </div>
-                </div>
-
-                {/* GM & Ford */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                  <div className="md:col-span-4">
-                    <h3 className="text-2xl font-black italic uppercase text-white leading-none tracking-tighter">CHEVROLET & FORD</h3>
-                    <div className="h-0.5 w-full bg-white/20 mt-3" />
-                  </div>
-                  <div className="md:col-span-8 text-gray-400 text-sm leading-relaxed font-medium">
-                    Soluções para problemas comuns como controle que parou de funcionar, chave presencial com defeito e falhas no sistema de travamento. Realizamos cópia de chave, programação de controle, troca de carcaça e manutenção completa de chaves automotivas.
-                  </div>
-                </div>
-
-                {/* Fiat/VW/Renault/Jeep */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                  <div className="md:col-span-4">
-                    <h3 className="text-2xl font-black italic uppercase text-white leading-none tracking-tighter">FIAT, VW, RENAULT & JEEP</h3>
-                    <div className="h-0.5 w-full bg-white/20 mt-3" />
-                  </div>
-                  <div className="md:col-span-8 text-gray-400 text-sm leading-relaxed font-medium">
-                    Atendimento complete para chave codificada, chave canivete e chave presencial. Resolvemos situações como chave que não abre o veículo, falhas no controle remoto e problemas na ignição, com serviço rápido e eficiente.
-                  </div>
-                </div>
-
-                {/* Tech Services 24h */}
-                <div className="bg-brand-slate/40 border border-white/5 rounded-3xl p-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <div>
-                    <h4 className="text-brand-orange font-black text-sm uppercase mb-4 tracking-widest italic">CHAVE PRESENCIAL</h4>
-                    <p className="text-gray-400 text-xs font-bold leading-relaxed uppercase">Programação para sistemas com partida por botão (Start/Stop)</p>
-                  </div>
-                  <div>
-                    <h4 className="text-brand-orange font-black text-sm uppercase mb-4 tracking-widest italic">CHAVE CANIVETE</h4>
-                    <p className="text-gray-400 text-xs font-bold leading-relaxed uppercase">Troca de carcaça e montagem completa</p>
-                  </div>
-                  <div>
-                    <h4 className="text-brand-orange font-black text-sm uppercase mb-4 tracking-widest italic">EMERGÊNCIA</h4>
-                    <p className="text-gray-400 text-xs font-bold leading-relaxed uppercase">Abertura de veículos e atendimento para perda total de chave</p>
-                  </div>
-                  <div>
-                    <h4 className="text-brand-orange font-black text-sm uppercase mb-4 tracking-widest italic">MANUTENÇÃO</h4>
-                    <p className="text-gray-400 text-xs font-bold leading-relaxed uppercase">Troca de bateria, reparo de ignição e correção de falhas na chave</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-20 pt-10 border-t border-white/5">
-                <p className="text-gray-500 text-sm font-black italic uppercase leading-relaxed tracking-tight">
-                  Nosso objetivo é oferecer solução rápida, segura e com excelente custo-benefício em chave codificada. Atendemos desde veículos leves até caminhões, sempre com tecnologia e agilidade.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ComparisonTable vehicleType="carro" />
+      <FAQ items={AUTOMOTIVO_FAQ_ITEMS} />
+      <RelatedServices currentPath="/automotivo" />
     </div>
   );
 };
 
 export default AutomotivePage;
-

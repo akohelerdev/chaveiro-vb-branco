@@ -1,7 +1,11 @@
 node_modules/
+build/
 dist/
-.env
-.env.*
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
 *.zip
 migrated_prompt_history/
-.DS_Store

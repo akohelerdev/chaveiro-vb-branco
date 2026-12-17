@@ -1,7 +1,10 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { MessageCircle, Phone, ShieldCheck, Clock, MapPin } from 'lucide-react';
-import { COMPANY_INFO, getOptimizedImageUrl } from '../data';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { MessageCircle, Phone, ShieldCheck, Clock, MapPin, Key } from 'lucide-react';
+import { COMPANY_INFO, GALLERY_IMAGES } from '../data';
+import HeroPhotoCard from './HeroPhotoCard';
+import { AmbientGridBackground } from './ui/AmbientGridBackground';
+import { BlurText } from './ui/BlurText';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -11,152 +14,172 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 const Hero: React.FC = () => {
   const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(COMPANY_INFO.whatsappMessage)}`;
-  const phoneLink = `tel:+55${COMPANY_INFO.phone.replace(/\D/g, '')}`;
-  
-  const rawImage = "https://ik.imagekit.io/o1v8cg3qj/Chaveiros/Screenshot_2_zz03m8.jpg?updatedAt=1766057747297";
-  const bgImage = getOptimizedImageUrl(rawImage, 800, 50);
-  const rightColumnImg = getOptimizedImageUrl(rawImage, 400, 65);
+  const phoneLink = `tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`;
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, 65]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 35]);
 
   return (
     <section 
+      ref={heroRef}
       id="home" 
-      className="relative min-h-[95vh] flex items-center bg-brand-slate overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24"
-      style={{
-        backgroundImage: `url(${bgImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
+      className="relative min-h-[90vh] flex flex-col justify-center bg-transparent overflow-hidden pt-28 pb-8"
     >
-      {/* Heavy Overlay for Text Readability - Optimized opacity for high contrast without backdrop filter */}
-      <div className="absolute inset-0 z-0 bg-brand-slate/90" />
+      <AmbientGridBackground />
+      {/* Background with real automotive dark workshop atmosphere */}
+      <div className="hero-overlay" />
 
-      <div className="container mx-auto px-4 z-10">
+      <div className="container mx-auto px-4 z-10 relative pb-16 md:pb-24">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           
           {/* Left Content */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex-1 text-center lg:text-left"
-          >
-            <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange text-sm font-bold uppercase tracking-widest mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-orange"></span>
-              </span>
-              EXPERIÊNCIA CHAVES AUTOMOTIVAS
-            </div>
-
-            <h1 className="text-4xl md:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-6 text-balance">
-              Chaveiro Profissional <br />
-              <span className="text-brand-orange">Rápido e Seguro.</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl lg:mx-0 mx-auto font-light leading-relaxed">
-              Atendimento especializado em toda a Capital de São Paulo. Abrimos sua porta ou carro sem danos e com rapidez.
-            </p>
-
-            {/* Large Centered Logo with Effect */}
+          <motion.div style={{ y: textY }} className="flex-1 text-center lg:text-left">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-              className="flex justify-center lg:justify-start mb-10"
+              initial={{ opacity: 0, x: -50, scale: 0.92 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2.5 py-1.5 px-4 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm md:text-base font-bold uppercase tracking-wider mb-6 shadow-[0_0_20px_rgba(245,158,11,0.18)]"
             >
-              <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-r from-brand-orange to-brand-blue rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-                <img 
-                  src={COMPANY_INFO.logo} 
-                  alt="Chaveiro VB Logo" 
-                  className="relative h-32 sm:h-48 md:h-64 object-contain drop-shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
-                />
-              </div>
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <Clock className="w-4 h-4 text-amber-400" />
+              CHAVE ORIGINAL COM GARANTIA
             </motion.div>
 
+            <h1 className="font-bebas text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] font-normal leading-[0.88] tracking-tight uppercase mb-6 select-none drop-shadow-md">
+              <BlurText text="CHAVEIRO 24 HORAS" className="block text-[#FAF2E6]" delay={0.05} />
+              <BlurText text={COMPANY_INFO.city.toUpperCase()} className="block text-amber-400 mt-1" delay={0.25} />
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 1, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="text-lg md:text-xl lg:text-2xl text-gray-200 mb-8 max-w-2xl lg:mx-0 mx-auto font-medium leading-relaxed"
+            >
+              Atendimento de emergência no seu endereço. Confecção de <strong className="text-amber-300">chave original com garantia</strong>, abertura técnica sem danos e cópia para todas as marcas.
+            </motion.p>
+
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <motion.a
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+            >
+              <a
                 href={whatsappLink}
-                data-whatsapp={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-5 rounded-2xl text-lg font-black shadow-lg shadow-green-500/20 hover:bg-green-600 transition-all border-b-4 border-green-700 active:border-b-0 active:translate-y-1"
+                className="btn-shimmer flex items-center justify-center gap-3 bg-[#25D366] text-white px-8 py-4.5 rounded-2xl text-lg font-black shadow-[0_10px_30px_rgba(37,211,102,0.3)] hover:bg-green-600 transition-all border-b-4 border-green-700 active:border-b-0 active:translate-y-1 hover:scale-[1.03] active:scale-[0.98]"
               >
                 <WhatsAppIcon className="w-6 h-6 fill-white" />
-                WHATSAPP AGORA
-              </motion.a>
+                ORÇAMENTO NO WHATSAPP
+              </a>
 
-              <motion.a
+              <a
                 href={phoneLink}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center justify-center gap-3 bg-white text-brand-dark px-8 py-5 rounded-2xl text-lg font-black shadow-lg hover:bg-gray-50 transition-all border-b-4 border-gray-300 active:border-b-0 active:translate-y-1"
+                className="border-beam-btn flex items-center justify-center gap-3 text-white px-8 py-4.5 rounded-2xl text-lg font-black shadow-lg transition-all active:translate-y-1 hover:scale-[1.03] active:scale-[0.98]"
               >
-                <Phone className="w-6 h-6 fill-brand-dark" />
+                <Phone className="w-5 h-5 text-amber-400" />
                 LIGAR AGORA
-              </motion.a>
-            </div>
+              </a>
+            </motion.div>
 
-            {/* Trust Badges */}
-            <div className="mt-12 flex flex-wrap justify-center lg:justify-start gap-6 opacity-90">
-              <div className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-tight">
-                <ShieldCheck className="w-5 h-5 text-brand-green" />
-                Confiança Total
-              </div>
-              <div className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-tight">
-                <Clock className="w-5 h-5 text-brand-orange" />
-                Chegamos rápido
-              </div>
-              <div className="flex items-center gap-2 text-white text-sm font-bold uppercase tracking-tight">
-                <MapPin className="w-5 h-5 text-brand-blue" />
-                Toda SP Capital
-              </div>
-            </div>
+            {/* Real local proofs */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.45 }}
+              className="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start text-xs text-gray-300"
+            >
+              <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Abertura sem riscos à lataria</span>
+              <span className="flex items-center gap-1.5"><Key className="w-4 h-4 text-amber-400" /> Cópia com garantia</span>
+              <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-blue-400" /> Atendimento em toda SP</span>
+            </motion.div>
           </motion.div>
 
-          {/* Right Content - Visual Representation */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9, rotate: 2 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 1 }}
-            className="flex-1 relative hidden lg:block"
+          {/* Right Content: Modern Technical Showcase - Clean Gallery */}
+          <motion.div
+            style={{ y: cardY }}
+            initial={{ opacity: 1, x: 36, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="flex-1 relative w-full flex justify-center lg:justify-end"
           >
-            <div className="relative z-10 rounded-3xl overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.5)] border-8 border-white/5 bg-brand-slate">
-              <img 
-                src={rightColumnImg} 
-                alt="Chaveiro Automotivo Profissional" 
-                className="w-full h-auto"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-slate/80 via-transparent to-transparent" />
-            </div>
-            
-            {/* Decorative Floating Card */}
-            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-2xl z-20 flex items-center gap-4 border border-gray-100">
-              <div className="w-14 h-14 bg-brand-orange rounded-full flex items-center justify-center text-white font-bold text-2xl">5.0</div>
-              <div>
-                <p className="text-brand-slate font-black text-base">Avaliação Máxima</p>
-                <div className="flex text-brand-orange">
-                  {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-current" />)}
-                </div>
-                <p className="text-gray-400 text-[10px] uppercase font-bold mt-1">No Google Maps</p>
-              </div>
-            </div>
+            <HeroPhotoCard 
+              images={GALLERY_IMAGES} 
+              serviceTitle="Serviço de Chaveiro"
+              serviceSubtitle="Chave Original com Garantia e Teste na Hora"
+              badgeText="100% Original"
+            />
           </motion.div>
 
         </div>
       </div>
+
+      {/* Pulsating Gold Label - Sealing the transition */}
+      <div className="relative z-20 flex justify-center mt-6 mb-4">
+        <div className="relative group">
+          <div className="absolute -inset-1 bg-gradient-to-r from-yellow-600 via-yellow-200 to-yellow-600 rounded-lg blur opacity-40 animate-pulse"></div>
+          <span className="relative block px-8 py-3.5 bg-[#030712] border border-yellow-500/50 rounded-xl text-yellow-500 font-black uppercase tracking-[0.3em] text-[10px] md:text-xs animate-pulse shadow-[0_0_25px_rgba(234,179,8,0.4)]">
+            Automotivo e residencial
+          </span>
+        </div>
+      </div>
+
+      <div className="w-full max-w-full relative z-0 overflow-hidden h-56 sm:h-72 md:h-80 lg:h-96 group">
+        <div className="absolute inset-0 z-0 bg-[#030712] w-full h-full">
+          <img 
+            src="/assets/aistudio/Chaveiro_Automotivo_e_Residencial_e7831e4e.webp" 
+            alt="Chaveiro Automotivo e Residencial" 
+            className="w-full h-full object-cover object-center max-w-none opacity-100 block animate-ken-burns"
+            loading="eager"
+            decoding="async"
+          />
+          {/* Smooth Vertical Transitions - UX Top */}
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#030712]/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#030712]/70 to-transparent" />
+        </div>
+      </div>
+
+      {/* Infinite Marquee Strip */}
+      <div className="w-full overflow-hidden bg-amber-500/10 border-y border-amber-500/20 py-2.5 backdrop-blur-sm">
+        <motion.div
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ repeat: Infinity, duration: 22, ease: 'linear' }}
+          className="flex w-max items-center gap-4 text-[11px] sm:text-xs font-black uppercase tracking-[0.12em] text-amber-400/95 whitespace-nowrap"
+        >
+          <span>★ PLANTÃO 24 HORAS</span>
+          <span>•</span>
+          <span>ABERTURA SEM DANOS</span>
+          <span>•</span>
+          <span>CHAVE PRESENCIAL &amp; CODIFICADA</span>
+          <span>•</span>
+          <span>PORSCHE • BMW • MERCEDES • AUDI • BYD • VOLVO</span>
+          <span>•</span>
+          <span>ATENDIMENTO MÓVEL IMEDIATO</span>
+          <span>•</span>
+          <span>★ PLANTÃO 24 HORAS</span>
+          <span>•</span>
+          <span>ABERTURA SEM DANOS</span>
+          <span>•</span>
+          <span>CHAVE PRESENCIAL &amp; CODIFICADA</span>
+          <span>•</span>
+          <span>PORSCHE • BMW • MERCEDES • AUDI • BYD • VOLVO</span>
+          <span>•</span>
+          <span>ATENDIMENTO MÓVEL IMEDIATO</span>
+          <span>•</span>
+        </motion.div>
+      </div>
     </section>
   );
 };
-
-// Simple Star component helper for decoration
-const Star = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg {...props} fill="currentColor" viewBox="0 0 20 20">
-    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-  </svg>
-);
 
 export default Hero;

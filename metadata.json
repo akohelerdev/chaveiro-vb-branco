@@ -1,5 +1,8 @@
 {
-  "name": "Chaveiro Branco VB 2",
-  "description": "Chaveiro Profissional em São Paulo - Especialista em Chaves Automotivas e Residenciais",
-  "requestFramePermissions": []
+  "name": "Chaveiro Modelo",
+  "description": "Chaveiro modelo",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

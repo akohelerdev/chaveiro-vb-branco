@@ -124,10 +124,20 @@ const ChaveCanivetePage: React.FC = () => {
     };
   }, []);
 
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site e preciso de um serviço de chaveiro automotivo para minha chave canivete.")}`;
+  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent("Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro automotivo para minha chave canivete.")}`;
   const phoneLink = `tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`;
   
   const gallery1 = [
+    "/assets/prime/trabalho-02.jpg",
+    "/assets/prime/trabalho-08.jpg",
+    "/assets/prime/trabalho-10.jpg",
+    "/assets/prime/trabalho-12.jpg",
+    "/assets/prime/trabalho-01.jpg",
+    "/assets/prime/trabalho-03.jpg",
+    "/assets/prime/trabalho-05.jpg",
+    "/assets/prime/trabalho-07.jpg",
+    "/assets/prime/trabalho-11.jpg",
+    "/assets/prime/trabalho-13.jpg",
     "/assets/aistudio/chaveiro__14__81843189.webp",
     "/assets/aistudio/chaveiro__15__dda6cb28.webp",
     "/assets/aistudio/chaveiro__13__366ecc04.webp",
@@ -218,7 +228,7 @@ const ChaveCanivetePage: React.FC = () => {
       </section>
 
       <EmergencyLockoutBanner 
-        customMessage="Olá, vim do site e preciso de um serviço de chaveiro automotivo para minha chave canivete."
+        customMessage="Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro automotivo para minha chave canivete."
       />
 
       {/* MAIN GRID */}
@@ -323,6 +333,8 @@ const ChaveCanivetePage: React.FC = () => {
 
             <a 
               href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex flex-col items-center justify-center gap-1 bg-brand-orange text-brand-slate w-full py-8 rounded-[2rem] font-black text-2xl uppercase italic shadow-xl hover:bg-brand-orange/90 transition-all text-center leading-tight"
             >
               <WhatsAppIcon className="w-8 h-8 fill-brand-slate mb-1" />
