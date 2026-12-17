@@ -12,66 +12,6 @@
       gtag('js', new Date());
       gtag('config', 'AW-18489734493');
     </script>
-
-    <!-- Global WhatsApp & Tel Click Tracking for Google Ads -->
-    <script>
-    (function() {
-      var ADS_ID = 'AW-18489734493';
-      var LABEL = 'Mk13CIaAyc4dEN3qy_BE';
-
-      function isConversionLink(value) {
-        if (!value) return false;
-        var href = String(value).toLowerCase().trim();
-        return (
-          href.indexOf('wa.me/') !== -1 ||
-          href.indexOf('api.whatsapp.com/') !== -1 ||
-          href.indexOf('web.whatsapp.com/') !== -1 ||
-          href.indexOf('whatsapp://') === 0 ||
-          href.indexOf('tel:') === 0
-        );
-      }
-
-      function findTarget(el) {
-        while (el && el !== document && el.nodeType === 1) {
-          var attributes = ['data-whatsapp', 'data-href', 'href', 'data-whatsapp-url', 'data-whatsapp-link'];
-          for (var i = 0; i < attributes.length; i++) {
-            var value = el.getAttribute && el.getAttribute(attributes[i]);
-            if (isConversionLink(value)) {
-              return { element: el, href: value };
-            }
-          }
-          el = el.parentNode;
-        }
-        return null;
-      }
-
-      var lastFiredAt = 0;
-      function shouldFire() {
-        var now = Date.now();
-        if (now - lastFiredAt < 1000) return false;
-        lastFiredAt = now;
-        return true;
-      }
-
-      function fireConversion(customLabel) {
-        if (!shouldFire()) return;
-        if (typeof window.gtag !== 'function') return;
-        window.gtag('event', 'conversion', {
-          'send_to': ADS_ID + '/' + (customLabel || LABEL)
-        });
-      }
-
-      function handleClick(event) {
-        var target = findTarget(event.target);
-        if (!target) return;
-        var customLabel = (target.element && target.element.getAttribute) ? target.element.getAttribute('data-adslabel') : null;
-        fireConversion(customLabel || null);
-      }
-
-      document.addEventListener('click', handleClick, true);
-      document.addEventListener('auxclick', handleClick, true);
-    })();
-    </script>
     <title>Chaveiro VB | Chaveiro 24 Horas em São Paulo-SP - Atendimento Rápido</title>
     <meta name="description" content="Chaveiro VB 24 horas em São Paulo-SP. Chaves originais com garantia, abertura técnica de veículos e portas sem danos, chaves codificadas, presenciais, motos e fechaduras." />
     <link rel="canonical" href="https://www.vbchaveiro24h.com.br/" />
@@ -266,7 +206,7 @@
             lastTrigger = now;
             if (typeof window.gtag === 'function') {
               window.gtag('event', 'conversion', {
-                send_to: 'AW-18489734493/W4GKCMmH_swdEMLWzadF',
+                send_to: 'AW-18489734493/Mk13CIaAyc4dEN3qy_BE',
                 transport_type: 'beacon'
               });
             }
