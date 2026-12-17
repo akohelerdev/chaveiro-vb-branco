@@ -33,16 +33,16 @@ const StickyBar: React.FC = () => {
     <nav 
       className={`fixed top-0 left-0 w-full z-[60] transition-all duration-300 ease-out border-b ${
         isScrolled
-          ? 'bg-gradient-to-r from-[#1c0205]/75 via-[#38060d]/70 to-[#1c0205]/75 backdrop-blur-xl border-amber-500/25 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_0_25px_rgba(180,25,45,0.25)] h-[76px] sm:h-[84px]'
-          : 'bg-gradient-to-r from-[#240307]/95 via-[#4a0912]/95 to-[#240307]/95 backdrop-blur-md border-amber-500/35 shadow-[0_6px_25px_rgba(0,0,0,0.5)] h-[84px] sm:h-[94px]'
+          ? 'bg-gradient-to-r from-[#040B1B]/85 via-[#0B1E47]/80 to-[#040B1B]/85 backdrop-blur-xl border-slate-300/20 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_0_25px_rgba(29,78,216,0.28)] h-[76px] sm:h-[84px]'
+          : 'bg-gradient-to-r from-[#061026]/95 via-[#0E2454]/95 to-[#061026]/95 backdrop-blur-md border-[#D4AF37]/35 shadow-[0_6px_25px_rgba(0,0,0,0.5)] h-[84px] sm:h-[94px]'
       }`}
     >
-      {/* Metallic edge highlight line top and bottom */}
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-red-400/40 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent pointer-events-none" />
+      {/* Metallic edge highlight line top (Silver) and bottom (Gold) */}
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200/50 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent pointer-events-none" />
 
       {/* Subtle ambient metallic glow reflections */}
-      <div className="absolute -top-10 left-12 w-48 h-24 bg-red-600/20 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -top-10 left-12 w-48 h-24 bg-blue-500/20 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute -top-10 right-20 w-48 h-24 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 flex justify-between items-center h-full relative z-10">

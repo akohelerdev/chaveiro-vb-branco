@@ -9,11 +9,12 @@ export default {
     extend: {
       colors: {
         brand: {
-          dark: '#1E40AF', // Deep Blue
-          blue: '#2563EB', // Action Blue
-          orange: '#F59E0B', // Emergency Orange
+          dark: '#07142B', // Deep Royal Navy
+          blue: '#1D4ED8', // Royal Blue
+          orange: '#D4AF37', // Metallic Gold
           green: '#10B981', // Confirmation Green
-          slate: '#0F172A', // Dark Gray
+          slate: '#0B1B3A', // Navy Slate
+          silver: '#CBD5E1', // Brushed Silver
         }
       },
       animation: {

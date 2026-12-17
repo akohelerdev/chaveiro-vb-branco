@@ -199,11 +199,12 @@ const App: React.FC = () => {
 
   return (
     <LazyMotion features={loadFeatures}>
-      <div className="min-h-screen bg-[#030712] font-sans text-gray-100 selection:bg-brand-orange selection:text-white relative overflow-hidden">
-        {/* Clean, authentic local background - without artificial tech grids */}
+      <div className="min-h-screen bg-gradient-to-b from-[#040B1B] via-[#07142E] to-[#040B1B] font-sans text-slate-100 selection:bg-[#D4AF37] selection:text-[#040B1B] relative overflow-hidden">
+        {/* Royal Blue, Silver & Gold ambient atmosphere */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <div className="absolute top-[5%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-amber-500/[0.03] blur-[150px]" />
-          <div className="absolute bottom-[10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-600/[0.03] blur-[150px]" />
+          <div className="absolute top-[4%] left-[-10%] w-[52vw] h-[52vw] rounded-full bg-blue-600/[0.08] blur-[150px]" />
+          <div className="absolute top-[38%] right-[-12%] w-[45vw] h-[45vw] rounded-full bg-slate-300/[0.05] blur-[140px]" />
+          <div className="absolute bottom-[8%] left-[15%] w-[48vw] h-[48vw] rounded-full bg-[#D4AF37]/[0.05] blur-[150px]" />
         </div>
 
         <div className="relative z-10">
