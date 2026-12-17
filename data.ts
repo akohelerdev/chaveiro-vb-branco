@@ -13,7 +13,7 @@ export const COMPANY_INFO = {
   addressLink: "https://www.google.com/maps?q=Sao+Paulo+-+SP",
   instagram: "https://www.instagram.com/vb_chaveiro?igsh=eHp3NjlmamhwNmE4",
   whatsappMessage: "Olá, vim do site Chaveiro VB e preciso de um serviço de chaveiro.",
-  logo: "https://ik.imagekit.io/2crdcvrzq/1.%20CHAVEIROS/Chaveiro%20VB/VB%20Branco.png?tr=w-200,f-auto,q-80"
+  logo: "/logo.png"
 };
 
 export const ROUTES = {

@@ -527,7 +527,7 @@ function buildRouteJsonLd(route, meta) {
         name: 'Chaveiro VB 24 Horas São Paulo-SP',
         url: SITE_URL,
         telephone: '+55 11 97821-8951',
-        image: 'https://ik.imagekit.io/2crdcvrzq/1.%20CHAVEIROS/Chaveiro%20VB/VB%20Branco.png?tr=w-200,f-auto,q-80',
+        image: `${SITE_URL}/logo.png`,
         priceRange: '$$',
         address: {
           '@type': 'PostalAddress',
