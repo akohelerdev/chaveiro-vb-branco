@@ -1,6 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { Clock, Phone } from 'lucide-react';
-import { m, AnimatePresence } from 'framer-motion';
+import React from 'react';
 import { COMPANY_INFO } from '../data';
 
 // Custom WhatsApp Icon
@@ -10,154 +8,21 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const getFormattedTime = (): string => {
-  try {
-    return new Date().toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-  } catch {
-    const now = new Date();
-    const h = String(now.getHours()).padStart(2, '0');
-    const m = String(now.getMinutes()).padStart(2, '0');
-    return `${h}:${m}`;
-  }
-};
-
-interface FloatingWhatsAppProps {
-  whatsappMessage?: string;
-}
-
-const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ whatsappMessage = COMPANY_INFO.whatsappMessage }) => {
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
-  const phoneLink = `tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`;
-  
-  // Independent clock state
-  const [currentTime, setCurrentTime] = useState<string>(getFormattedTime);
-  
-  // Independent scroll visibility state (invisível por padrão no carregamento)
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-
-  // Alternância de mensagens dinâmicas
-  const [messageIndex, setMessageIndex] = useState<number>(0);
-
-  // Alterna a mensagem a cada 3.5 segundos suavemente
-  useEffect(() => {
-    const msgTimer = setInterval(() => {
-      setMessageIndex((prev) => (prev === 0 ? 1 : 0));
-    }, 3500);
-    return () => clearInterval(msgTimer);
-  }, []);
-
-  // Relógio atualiza a cada segundo, sem interferir na visibilidade da barra
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(getFormattedTime());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Monitora o primeiro scroll real do visitante para exibir a barra
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+const FloatingWhatsApp: React.FC = () => {
+    const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(COMPANY_INFO.whatsappMessage)}`;
 
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <m.div
-          initial={{ y: 80, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 80, opacity: 0 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="fixed bottom-3 sm:bottom-5 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 max-w-lg w-[calc(100%-1.5rem)] sm:w-full"
-        >
-          {/* Sutil glow de fundo */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-emerald-600/20 via-blue-500/20 to-emerald-600/20 rounded-3xl blur-md opacity-70 pointer-events-none" />
-
-          <div
-            className="relative bg-gradient-to-b from-[#11224D]/95 via-[#0D1B3E]/95 to-[#0A1633]/95 backdrop-blur-md p-3 sm:p-3.5 rounded-3xl border-2 border-blue-400/40 shadow-[0_12px_40px_rgba(0,0,0,0.7)] select-none"
-          >
-            {/* Linha Superior: Relógio + Mensagem */}
-            <div className="flex items-center gap-2.5 sm:gap-3 mb-2.5 px-0.5">
-              {/* Badge Relógio com ponto de status pulsante */}
-              <div className="flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/60 text-amber-300 font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-full flex-shrink-0 shadow-[0_0_12px_rgba(245,158,11,0.25)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-                </span>
-                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300" />
-                <span className="tracking-wider">{currentTime}</span>
-              </div>
-
-              {/* Texto com transição suave alternando as mensagens */}
-              <div className="text-gray-100 text-xs sm:text-sm font-medium leading-tight h-5 overflow-hidden flex items-center">
-                <AnimatePresence mode="wait">
-                  {messageIndex === 0 ? (
-                    <m.div
-                      key="msg-1"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <span className="text-gray-200">Chaveiro de plantão, </span>
-                      <strong className="font-extrabold text-white">resolva agora</strong>
-                    </m.div>
-                  ) : (
-                    <m.div
-                      key="msg-2"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <strong className="font-extrabold text-white">Orçamento exato </strong>
-                      <span className="text-amber-300 font-semibold">em 1 minuto</span>
-                    </m.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* Linha Inferior: Botão Duplo 50% LIGAR AGORA / 50% WHATSAPP */}
-            <div className="grid grid-cols-2 gap-2 w-full">
-              {/* Botão 1: LIGAR AGORA (Azul / Vermelho com ícone) */}
-              <a
-                href={phoneLink}
-                aria-label="Ligar agora para o chaveiro"
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-2.5 sm:py-3 px-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_16px_rgba(37,99,235,0.4)] ring-1 ring-blue-400/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-              >
-                <Phone className="w-4 h-4 fill-white flex-shrink-0" />
-                <span className="truncate">LIGAR AGORA</span>
-              </a>
-
-              {/* Botão 2: WHATSAPP (Verde oficial com ícone) */}
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chaveiro agora pelo WhatsApp"
-                className="w-full bg-gradient-to-r from-[#22c55e] to-[#16a34a] hover:from-[#25d366] hover:to-[#1ebb5b] text-white py-2.5 sm:py-3 px-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_16px_rgba(34,197,94,0.4)] ring-1 ring-emerald-400/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-              >
-                <WhatsAppIcon className="w-4 h-4 fill-current flex-shrink-0" />
-                <span className="truncate">WHATSAPP</span>
-              </a>
-            </div>
-          </div>
-        </m.div>
-      )}
-    </AnimatePresence>
+    <a
+      href={whatsappLink}
+      data-whatsapp={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-brand-green text-white px-4 py-3 rounded-full shadow-2xl hover:bg-green-600 transition-all hover:scale-105 animate-bounce group"
+      aria-label="Chamar no WhatsApp agora"
+    >
+      <WhatsAppIcon className="w-6 h-6 fill-current" />
+      <span className="font-bold pr-1 text-sm sm:text-base">Chamar no WhatsApp Agora</span>
+    </a>
   );
 };
 

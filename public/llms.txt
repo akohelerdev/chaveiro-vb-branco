@@ -1,26 +1,45 @@
-# Chaveiro VB Branco 24 Horas — São Paulo - SP
+# Chaveiro VB — São Paulo Capital
 
-> Chaveiro 24 horas em São Paulo - SP especializado em chaveiro automotivo, abertura técnica de veículos sem danos, confecção de chaves codificadas, chaves canivete, chaves presenciais (Smart Key), chaves de motos e troca de fechaduras residenciais e comerciais. Trabalhamos com chaves originais com garantia e teste na hora.
+> Chaveiro 24 horas em São Paulo Capital, com atendimento móvel para abertura de veículos e residências sem danos e estrutura especializada para codificação e programação de chaves automotivas.
 
-## Contato e Plantão
-- **Atendimento:** 24 horas por dia, 7 dias por semana (inclusive finais de semana e feriados)
-- **Região de atendimento:** São Paulo - SP (Zona Sul, Zona Oeste, Zona Norte, Zona Leste e Centro)
-- **Telefone / WhatsApp:** +55 11 97821-8951
-- **Formas de pagamento:** Pix, Cartão de Crédito, Cartão de Débito e Dinheiro
-
-## Serviços Principais (URLs Dedicadas)
-- [Chaveiro 24 Horas em São Paulo](https://www.vbchaveiro24h.com.br/): Atendimento emergencial residencial, comercial e automotivo.
-- [Chaveiro Automotivo](https://www.vbchaveiro24h.com.br/automotivo): Soluções completas para carros nacionais e importados, chaves originais com garantia e reparo de ignição.
-- [Abertura de Veículos sem Danos](https://www.vbchaveiro24h.com.br/abertura-de-veiculos): Abertura técnica para chave trancada dentro do carro ou porta-malas, sem riscar a pintura ou forçar a porta.
-- [Chaves Codificadas](https://www.vbchaveiro24h.com.br/chaves-codificadas): Cópia e confecção de chave codificada com transponder para todas as marcas, mesmo em caso de perda total.
-- [Chave Canivete](https://www.vbchaveiro24h.com.br/chave-canivete): Confecção, cópia e conversão para chave canivete com telecomando original e garantia.
-- [Chave Presencial / Smart Key](https://www.vbchaveiro24h.com.br/chave-presencial): Cópia e confecção de chave de presença (botão Start/Stop) original com garantia e teste na hora.
-- [Chaveiro para Motos](https://www.vbchaveiro24h.com.br/motos): Chaves codificadas, chaves de presença (Smart Key) e abertura de baús para motos Honda, Yamaha, BMW, Triumph, Kawasaki e mais.
-- [Troca e Instalação de Fechaduras](https://www.vbchaveiro24h.com.br/troca-de-fechaduras): Troca de segredo, cilindros, fechaduras tetra, multiponto e fechaduras digitais/eletrônicas.
-- [Chaveiro Tatuapé 24 Horas](https://www.vbchaveiro24h.com.br/chaveiro-tatuape): Atendimento 24 horas no Tatuapé - SP para residências, comércios, chaveiro automotivo no Tatuapé e Shopping Tatuapé.
-
-## Diferenciais
-- Chaves originais com garantia e teste na hora.
-- Atendimento móvel sem necessidade de guincho para o veículo.
-- Abertura técnica sem danos à lataria, borrachas ou fechaduras.
-- Orçamento transparente pelo WhatsApp ou telefone antes da execução.
+- Site oficial: https://www.vbchaveiro24h.com.br
+- WhatsApp: https://wa.me/5511978218951
+- Telefone: (11) 97821-8951
+- Serviços principais:
+  - /automotivo
+  - /abertura-de-veiculos
+  - /chaves-codificadas
+  - /chaves-canivete
+  - /chaves-presencial
+  - /fechaduras
+- Atendimento especializado independente por montadora:
+  - /chaveiro-porsche
+  - /chaveiro-bmw
+  - /chaveiro-mercedes-benz
+  - /chaveiro-audi
+  - /chaveiro-byd
+  - /chaveiro-volvo
+  - /chaveiro-volkswagen
+  - /chaveiro-gwm
+  - /chaveiro-toyota
+  - /chaveiro-honda
+  - /chaveiro-nissan
+  - /chaveiro-ford
+  - /chaveiro-hyundai
+  - /chaveiro-chery
+  - /chaveiro-lexus
+  - /chaveiro-chevrolet
+  - /chaveiro-renault
+  - /chaveiro-geely
+  - /chaveiro-fiat
+  - /chaveiro-jeep
+  - /chaveiro-ram
+  - /chaveiro-peugeot
+  - /chaveiro-citroen
+  - /chaveiro-mitsubishi
+  - /chaveiro-kia
+  - /chaveiro-land-rover
+  - /chaveiro-jaguar
+  - /chaveiro-mini
+  - /chaveiro-caoa-changan
+  - /chaveiro-jac

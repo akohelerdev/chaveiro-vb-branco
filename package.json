@@ -1,30 +1,34 @@
 {
-  "name": "chaveiro-vb-branco",
+  "name": "parana-chaves",
   "version": "1.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 3000",
+    "dev": "tsx server.ts",
     "lint": "tsc --noEmit",
-    "build": "tsc && vite build && node scripts/generate-routes.js",
+    "build": "vite build && node scripts/generate-routes.js && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "start": "node dist/server.cjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.3.2",
-    "autoprefixer": "^10.5.2",
+    "esbuild": "^0.28.2",
+    "express": "^5.2.1",
     "framer-motion": "10.16.4",
     "lucide-react": "0.294.0",
-    "postcss": "^8.5.16",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "tailwindcss": "^4.3.2"
+    "react-router-dom": "^7.18.3",
+    "tsx": "^4.23.13"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.1",
+    "@types/express": "^5.0.6",
     "@types/node": "20.10.0",
     "@types/react": "18.2.43",
     "@types/react-dom": "18.2.17",
     "@vitejs/plugin-react": "4.2.1",
+    "tailwindcss": "^4.3.1",
     "typescript": "5.2.2",
-    "vite": "5.0.0"
+    "vite": "^5.4.11"
   },
   "overrides": {
     "react": "18.2.0",

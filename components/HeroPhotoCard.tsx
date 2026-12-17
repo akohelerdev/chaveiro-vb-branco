@@ -96,7 +96,7 @@ export const HeroPhotoCard: React.FC<HeroPhotoCardProps> = ({
                     alt={`${serviceSubtitle} - Foto ${idx + 1}`}
                     className="w-full h-full object-cover pointer-events-none"
                     draggable={false}
-                    fetchpriority={idx === 0 ? "high" : "auto"}
+                    {...({ fetchpriority: idx === 0 ? "high" : "low" } as any)}
                     loading={idx === 0 ? "eager" : "lazy"}
                     decoding="async"
                   />

@@ -1,8 +1,8 @@
 
-import React, { useState, useEffect } from 'react';
-import { Phone, Car, Home, Wrench } from 'lucide-react';
-import { COMPANY_INFO, navigateTo, ROUTES } from '../data';
-import BrandLogo from './BrandLogo';
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Phone, Car, Home, ChevronDown, Lock } from 'lucide-react';
+import { COMPANY_INFO } from '../data';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -10,95 +10,63 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-interface StickyBarProps {
-  whatsappMessage?: string;
-}
-
-const StickyBar: React.FC<StickyBarProps> = ({ whatsappMessage = COMPANY_INFO.whatsappMessage }) => {
-  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNav = (e: React.MouseEvent, path: string) => {
-    e.preventDefault();
-    navigateTo(path);
-  };
+const StickyBar: React.FC = () => {
+  const navigate = useNavigate();
+  const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(COMPANY_INFO.whatsappMessage)}`;
 
   return (
-    <nav 
-      className={`fixed top-0 left-0 w-full z-[60] transition-all duration-300 ease-out border-b overflow-hidden ${
-        isScrolled
-          ? 'bg-gradient-to-r from-[#050F1E]/95 via-[#0B2241]/95 to-[#050F1E]/95 backdrop-blur-xl border-amber-400/35 shadow-[0_12px_35px_rgba(3,10,24,0.75)] h-[76px] sm:h-[84px]'
-          : 'bg-gradient-to-r from-[#071529]/95 via-[#0E294D]/95 to-[#071529]/95 backdrop-blur-lg border-amber-400/40 shadow-[0_8px_28px_rgba(3,10,24,0.65)] h-[84px] sm:h-[94px]'
-      }`}
-    >
-      {/* Ambient glow and metallic edge highlight lines */}
-      <div className="absolute -top-12 left-1/4 w-96 h-24 bg-blue-500/20 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-12 right-1/4 w-80 h-24 bg-amber-500/15 blur-3xl pointer-events-none" />
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/40 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent pointer-events-none" />
-
-      <div className="container mx-auto max-w-7xl px-4 flex justify-between items-center h-full relative z-10">
+    <nav className="fixed top-0 left-0 w-full z-[60] bg-brand-slate/95 backdrop-blur-md border-b border-white/5 h-[80px] sm:h-[90px] flex items-center">
+      <div className="container mx-auto max-w-7xl px-4 flex justify-between items-center h-full">
         
-        {/* Brand / Logo */}
         <div className="flex items-center gap-3 sm:gap-10">
-          <a href="/" onClick={(e) => handleNav(e, ROUTES.HOME)} className="flex items-center hover:opacity-95 transition-opacity">
-            <BrandLogo variant="navbar" />
-          </a>
+          <Link to="/" className="flex items-center gap-3">
+             <img src={COMPANY_INFO.logo} alt="Logo" className="h-14 sm:h-20 object-contain" />
+          </Link>
           
-          {/* Navigation Links */}
-          <div className="hidden lg:flex items-center gap-2">
-            <a 
-              href="/"
-              onClick={(e) => handleNav(e, ROUTES.HOME)} 
-              className="px-3.5 py-2 rounded-xl text-white/90 hover:text-amber-400 font-black text-xs uppercase tracking-widest transition-all hover:bg-white/10 active:scale-95 flex items-center gap-2"
-            >
-              <Home className="w-4 h-4 text-amber-400" /> Home
-            </a>
-            <a 
-              href={ROUTES.AUTOMOTIVO}
-              onClick={(e) => handleNav(e, ROUTES.AUTOMOTIVO)} 
-              className="px-3.5 py-2 rounded-xl text-white/90 hover:text-amber-400 font-black text-xs uppercase tracking-widest transition-all hover:bg-white/10 active:scale-95 flex items-center gap-2"
-            >
-              <Car className="w-4 h-4 text-amber-400" /> Automotivo
-            </a>
-            <a 
-              href={ROUTES.TROCA_FECHADURAS}
-              onClick={(e) => handleNav(e, ROUTES.TROCA_FECHADURAS)} 
-              className="px-3.5 py-2 rounded-xl text-white/90 hover:text-amber-400 font-black text-xs uppercase tracking-widest transition-all hover:bg-white/10 active:scale-95 flex items-center gap-2"
-            >
-              <Wrench className="w-4 h-4 text-amber-400" /> Fechaduras
-            </a>
+          <div className="hidden lg:flex items-center gap-6">
+            <Link to="/" className="text-white font-black text-xs uppercase tracking-widest hover:text-brand-orange flex items-center gap-2">
+              <Home className="w-4 h-4" /> Home
+            </Link>
+            
+            <div className="relative group">
+              <Link 
+                to="/automotivo"
+                className="text-white font-black text-xs uppercase tracking-widest hover:text-brand-orange flex items-center gap-2"
+              >
+                <Car className="w-4 h-4" /> Automotivo <ChevronDown className="w-3 h-3" />
+              </Link>
+              
+              <div className="absolute top-full left-0 mt-2 w-64 bg-[#0F172A] border border-white/10 rounded-xl shadow-2xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                <Link to="/chaves-codificadas" className="block w-full text-left px-6 py-3 text-[10px] font-black uppercase tracking-widest text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all">
+                  Chaves Codificadas
+                </Link>
+                <Link to="/chaves-canivete" className="block w-full text-left px-6 py-3 text-[10px] font-black uppercase tracking-widest text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all">
+                  Chaves Canivete
+                </Link>
+                <Link to="/chaves-presencial" className="block w-full text-left px-6 py-3 text-[10px] font-black uppercase tracking-widest text-gray-300 hover:text-brand-orange hover:bg-white/5 transition-all">
+                  Chave Presencial
+                </Link>
+                <Link to="/abertura-de-veiculos" className="block w-full text-left px-6 py-3 text-[10px] font-black uppercase tracking-widest text-brand-orange hover:text-white hover:bg-brand-orange/10 transition-all">
+                  Abertura de Veículos
+                </Link>
+              </div>
+            </div>
+
+            <Link to="/fechaduras" className="text-white font-black text-xs uppercase tracking-widest hover:text-brand-orange flex items-center gap-2">
+              <Lock className="w-4 h-4" /> Fechaduras
+            </Link>
           </div>
         </div>
 
-        {/* Action CTAs */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <a 
-            href={`tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`} 
-            className="flex items-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-md text-amber-300 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-black text-xs border border-amber-400/50 hover:border-amber-400 shadow-[0_4px_18px_rgba(0,0,0,0.3)] uppercase tracking-widest transition-all active:scale-95"
-            aria-label="Ligar para o chaveiro"
-          >
-            <Phone className="w-4 h-4 text-amber-400 fill-amber-400/20" />
+          <a href={`tel:+55${COMPANY_INFO.phone.replace(/\D/g, '')}`} className="flex items-center gap-2 bg-white/10 text-white px-4 py-3 rounded-2xl font-black text-xs border border-white/10 uppercase tracking-widest">
+            <Phone className="w-4 h-4 text-brand-orange" />
             <span className="hidden sm:inline">LIGAR</span>
           </a>
 
-          <a 
-            href={whatsappLink} 
-            className="flex items-center gap-2 bg-gradient-to-r from-[#22c55e] to-[#16a34a] hover:from-[#25d366] hover:to-[#1ebb5b] text-white px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-black text-xs shadow-[0_4px_18px_rgba(34,197,94,0.35)] uppercase tracking-widest hover:scale-105 active:scale-95 transition-all"
-            aria-label="Chamar chaveiro no WhatsApp"
-          >
-            <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
-            <span>WHATS</span>
+          <a href={whatsappLink} data-whatsapp={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-brand-green text-white px-4 py-3 rounded-2xl font-black text-xs shadow-xl uppercase tracking-widest hover:scale-105 transition-all">
+            <WhatsAppIcon className="w-5 h-5 fill-current" />
+            <span>ZAP</span>
           </a>
         </div>
       </div>

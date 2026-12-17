@@ -1,254 +1,97 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <!-- Google tag (gtag.js) - V7 -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <link rel="preconnect" href="https://www.googleadservices.com" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chaveiro VB | Chaveiro Profissional em São Paulo</title>
+    <meta name="description" content="Chaveiro profissional em São Paulo. Atendimento rápido para emergências automotivas, residenciais e empresariais. Chame agora!" />
+    <link rel="canonical" href="https://www.vbchaveiro24h.com.br/" />
+    
+    <!-- Preconnect to critical domains -->
+    <link rel="preconnect" href="https://ik.imagekit.io">
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.gstatic.com">
+    
+    <!-- Preload LCP Image (Poster) to boost Speed Index -->
+    <link rel="preload" as="image" href="https://ik.imagekit.io/o1v8cg3qj/Chaveiros/vecteezy-pressing-the-button-of-the-car-key-and-the-lights-blink-5658187_OdOur50N_hg920j%20(1).mp4/ik-thumbnail.jpg?updatedAt=1766057390978&tr=w-960">
+
+    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18489734493"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-18489734493');
-
-      (function () {
-        var SEND_TO = 'AW-18489734493/1sRZCPuGh8YdEN3qy_BE';
-        var lastClick = 0;
-
-        function isWhatsApp(el) {
-          if (el && el.nodeType === 3) el = el.parentElement;
-          if (!el || el.nodeType !== 1) return null;
-          var node = el.closest('a, button, [data-whatsapp], [data-href], [data-whatsapp-url], [data-whatsapp-link]');
-          if (!node) return null;
-          var url = node.getAttribute('href') || node.getAttribute('data-whatsapp') || node.getAttribute('data-href') || node.getAttribute('data-whatsapp-url') || node.getAttribute('data-whatsapp-link') || '';
-          var lower = url.toLowerCase();
-          if (
-            lower.indexOf('wa.me/') !== -1 ||
-            lower.indexOf('api.whatsapp.com/') !== -1 ||
-            lower.indexOf('web.whatsapp.com/') !== -1 ||
-            lower.indexOf('whatsapp.com/send') !== -1 ||
-            lower.indexOf('whatsapp://') !== -1 ||
-            node.getAttribute('data-whatsapp') === 'true'
-          ) {
-            return { node: node, url: url };
-          }
-          return null;
-        }
-
-        document.addEventListener('click', function (e) {
-          var found = isWhatsApp(e.target);
-          if (!found) return;
-
-          var now = Date.now();
-          if (now - lastClick < 500) return;
-          lastClick = now;
-
-          var isAnchor = found.node.tagName === 'A' && found.node.getAttribute('href');
-          var opensNewTab = found.node.getAttribute('target') === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey;
-
-          if (isAnchor && !opensNewTab) {
-            // Link na mesma aba: usa transporte padrão + event_callback com fallback de 1500ms
-            e.preventDefault();
-            var navigated = false;
-            var go = function () {
-              if (navigated) return;
-              navigated = true;
-              window.location.href = found.url;
-            };
-            gtag('event', 'conversion', {
-              send_to: SEND_TO,
-              event_callback: go
-            });
-            setTimeout(go, 1500);
-          } else {
-            // Nova aba ou botão JS: dispara via beacon para sobreviver à troca de aba/app
-            gtag('event', 'conversion', {
-              send_to: SEND_TO,
-              transport_type: 'beacon'
-            });
-          }
-        }, true);
-      })();
     </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chaveiro VB Branco | Chaveiro 24 Horas em São Paulo - SP</title>
-    <meta name="description" content="Chaveiro VB Branco 24 horas em São Paulo - SP. Chaves originais com garantia, abertura técnica de veículos e portas sem danos, chaves codificadas, presenciais, motos e fechaduras." />
-    <link rel="canonical" href="https://www.vbchaveiro24h.com.br/" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="author" content="Chaveiro VB Branco" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Chaveiro VB Branco" />
-    <meta property="og:title" content="Chaveiro VB Branco | Chaveiro Profissional em São Paulo - SP" />
-    <meta property="og:description" content="Chaveiro VB Branco - Chaveiro profissional em São Paulo - SP. Atendimento ágil para abertura de portas, chaves automotivas codificadas e troca de fechaduras." />
-    <meta property="og:image" content="/logo.png" />
+    <!-- Global WhatsApp Click Tracking for Google Ads -->
+    <script>
+    (function() {
+      var ADS_ID = 'AW-18489734493';
+      var LABEL = 'zBWLCNPL-o8dEN3qy_BE';
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chaveiro VB Branco | Chaveiro Profissional em São Paulo - SP" />
-    <meta name="twitter:description" content="Chaveiro VB Branco - Chaveiro profissional em São Paulo - SP. Atendimento ágil para abertura de portas, chaves automotivas codificadas e troca de fechaduras." />
-    <meta name="twitter:image" content="/logo.png" />
+      function isConversionLink(value) {
+        if (!value) return false;
+        var href = String(value).toLowerCase().trim();
+        return (
+          href.indexOf('wa.me/') !== -1 ||
+          href.indexOf('api.whatsapp.com/') !== -1 ||
+          href.indexOf('web.whatsapp.com/') !== -1 ||
+          href.indexOf('whatsapp://') === 0 ||
+          href.indexOf('tel:') === 0
+        );
+      }
 
-    <!-- Schema.org JSON-LD LocalBusiness / Locksmith & FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Locksmith",
-          "@id": "https://www.vbchaveiro24h.com.br/#locksmith",
-          "name": "Chaveiro VB Branco 24 Horas São Paulo",
-          "alternateName": "Chaveiro VB Branco",
-          "image": "https://www.vbchaveiro24h.com.br/logo.png",
-          "logo": "https://www.vbchaveiro24h.com.br/logo.png",
-          "description": "Chaveiro profissional 24 horas em São Paulo - SP. Atendimento emergencial para abertura técnica de veículos e residências sem danos, chave original com garantia (codificada, canivete e presencial), motos e troca de fechaduras.",
-          "telephone": "+55 11 97821-8951",
-          "url": "https://www.vbchaveiro24h.com.br",
-          "priceRange": "$$",
-          "currenciesAccepted": "BRL",
-          "paymentAccepted": "Cash, Credit Card, Debit Card, Pix",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "São Paulo",
-            "addressRegion": "SP",
-            "addressCountry": "BR"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": -23.5505,
-            "longitude": -46.6333
-          },
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-            ],
-            "opens": "00:00",
-            "closes": "23:59"
-          },
-          "areaServed": [
-            { "@type": "City", "name": "São Paulo" },
-            { "@type": "AdministrativeArea", "name": "Zona Sul - São Paulo" },
-            { "@type": "AdministrativeArea", "name": "Zona Oeste - São Paulo" },
-            { "@type": "AdministrativeArea", "name": "Zona Norte - São Paulo" },
-            { "@type": "AdministrativeArea", "name": "Zona Leste - São Paulo" },
-            { "@type": "AdministrativeArea", "name": "Centro - São Paulo" },
-            { "@type": "Place", "name": "Pinheiros, São Paulo" },
-            { "@type": "Place", "name": "Moema, São Paulo" },
-            { "@type": "Place", "name": "Itaim Bibi, São Paulo" },
-            { "@type": "Place", "name": "Vila Mariana, São Paulo" },
-            { "@type": "Place", "name": "Jardins, São Paulo" },
-            { "@type": "Place", "name": "Morumbi, São Paulo" },
-            { "@type": "Place", "name": "Perdizes, São Paulo" },
-            { "@type": "Place", "name": "Bela Vista, São Paulo" },
-            { "@type": "Place", "name": "Tatuapé, São Paulo" },
-            { "@type": "Place", "name": "Santana, São Paulo" }
-          ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Serviços de Chaveiro 24 Horas",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Abertura de Veículos Automotivos e Motos sem Danos"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Cópia e Confecção de Chaves Codificadas e Presenciais"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Abertura e Troca de Fechaduras Residenciais e Comerciais"
-                }
-              },
-              {
-                "@type": "Offer",
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": "Instalação de Fechaduras Digitais e Eletrônicas"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://www.vbchaveiro24h.com.br/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "As chaves confeccionadas são originais e têm garantia?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sim. Trabalhamos com chaves originais com garantia e realizamos o teste completo na hora, na frente do cliente, garantindo funcionamento perfeito da partida e do telecomando."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Vocês atendem 24 horas inclusive finais de semana e feriados?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sim, nossa equipe de plantão atende 24 horas por dia, 7 dias por semana, incluindo madrugadas, domingos e feriados em toda São Paulo - SP."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "A abertura do carro pode danificar a pintura ou a porta?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Não. Utilizamos técnicas especializadas que abrem o veículo com precisão, sem arranhões ou danos à lataria, vidros ou borrachas de vedação."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Quais formas de pagamento são aceitas?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Aceitamos Pix, cartões de crédito e débito (com opção de parcelamento) e dinheiro."
-              }
+      function findWhatsAppTarget(el) {
+        while (el && el !== document && el.nodeType === 1) {
+          var attributes = ['data-whatsapp', 'data-href', 'href', 'data-whatsapp-url', 'data-whatsapp-link'];
+          for (var i = 0; i < attributes.length; i++) {
+            var value = el.getAttribute && el.getAttribute(attributes[i]);
+            if (isConversionLink(value)) {
+              return { element: el, href: value };
             }
-          ]
+          }
+          el = el.parentNode;
         }
-      ]
-    }
+        return null;
+      }
+
+      var lastFiredAt = 0;
+      function shouldFire() {
+        var now = Date.now();
+        if (now - lastFiredAt < 1000) return false;
+        lastFiredAt = now;
+        return true;
+      }
+
+      function fireConversion(customLabel) {
+        if (!shouldFire()) return;
+        if (typeof window.gtag !== 'function') return;
+        window.gtag('event', 'conversion', {
+          'send_to': ADS_ID + '/' + (customLabel || LABEL)
+        });
+      }
+
+      function handleClick(event) {
+        var target = findWhatsAppTarget(event.target);
+        if (!target) return;
+        var customLabel = (target.element && target.element.getAttribute) ? target.element.getAttribute('data-adslabel') : null;
+        fireConversion(customLabel || null);
+      }
+
+      document.addEventListener('click', handleClick, true);
+      document.addEventListener('auxclick', handleClick, true);
+    })();
     </script>
-    
-    <!-- Preconnect to critical domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://maps.googleapis.com">
-    <link rel="dns-prefetch" href="https://maps.gstatic.com">
-    
-    <!-- Preload Fonts -->
-    <link rel="preload" href="https://fonts.gstatic.com/s/inters/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGkyMZhrib2Bg-4.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/opensans/v36/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVQUwaEQbjA.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Preload Hero LCP Image -->
-    <link rel="preload" as="image" fetchpriority="high" href="/assets/aistudio/trancado_para_fora_1_36efac53.webp">
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap">
-    </noscript>
-
-    <!-- [GOOGLE ADS / ANALYTICS] Espaço reservado para inserção de novas tags se necessário -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
-
-    <!-- [GOOGLE ADS CONVERSIONS] Espaço reservado para scripts de conversão -->
   </body>
 </html>

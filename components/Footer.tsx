@@ -1,9 +1,9 @@
 
 import React, { useState } from 'react';
-import { MapPin, Phone, X } from 'lucide-react';
-import { m, AnimatePresence } from 'framer-motion';
-import { COMPANY_INFO, STATS, navigateTo, ROUTES } from '../data';
-import BrandLogo from './BrandLogo';
+import { MapPin, Phone, Instagram, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { COMPANY_INFO, STATS } from '../data';
 
 type ModalType = 'about' | 'terms' | 'privacy' | null;
 
@@ -12,55 +12,16 @@ const Footer: React.FC = () => {
 
   const closeModal = () => setActiveModal(null);
 
-  const scrollToSection = (e: React.MouseEvent, id: string) => {
-    e.preventDefault();
-    
-    // Se estiver em outra página, navegar para a Home
-    if (window.location.pathname !== '/' && window.location.pathname !== '') {
-      navigateTo(ROUTES.HOME);
-      if (id !== 'home') {
-        setTimeout(() => {
-          const element = document.getElementById(id);
-          if (element) {
-            const headerOffset = 80;
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.scrollY - headerOffset;
-            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-          }
-        }, 150);
-      }
-      return;
-    }
-
-    // Caso especial para ir ao topo da Home
-    if (id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const element = document.getElementById(id);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   const getModalContent = () => {
     switch (activeModal) {
       case 'about':
         return {
-          title: "Sobre o Chaveiro VB Branco",
+          title: `Sobre a ${COMPANY_INFO.name}`,
           content: (
             <div className="space-y-4 text-gray-700">
               <p>
-                A <strong>{COMPANY_INFO.name}</strong> é referência em serviços de chaveiro em São Paulo capital. 
-                Com vasta experiência e profissionais qualificados, 
+                A <strong>{COMPANY_INFO.name}</strong> é referência em serviços de chaveiro em toda a Capital de São Paulo. 
+                Com mais de {STATS.find(s => s.id === 2)?.value.replace('+', '')} anos de experiência, 
                 nossa missão é oferecer segurança, rapidez e confiança aos nossos clientes.
               </p>
               <p>
@@ -68,12 +29,10 @@ const Footer: React.FC = () => {
                 atendimento ágil para suas necessidades. Seja para sua casa, empresa ou veículo, 
                 estamos prontos para atender com excelência.
               </p>
-              {COMPANY_INFO.address && (
-                <div className="bg-gray-50 p-4 rounded-lg border border-gray-100 mt-4">
-                  <p className="font-bold text-brand-dark mb-1">Localização:</p>
-                  <p className="text-sm">{COMPANY_INFO.address}</p>
-                </div>
-              )}
+              <div className="bg-gray-50 p-4 rounded-lg border border-gray-100 mt-4">
+                <p className="font-bold text-brand-dark mb-1">Localização:</p>
+                <p className="text-sm">{COMPANY_INFO.address}</p>
+              </div>
             </div>
           )
         };
@@ -119,68 +78,24 @@ const Footer: React.FC = () => {
   const modalData = getModalContent();
 
   return (
-    <footer id="contact" className="bg-brand-slate text-gray-300 pt-12 pb-32 border-t border-gray-800 font-sans scroll-mt-28">
+    <footer id="contact" className="bg-brand-slate text-gray-300 pt-12 pb-24 border-t border-gray-800 font-sans scroll-mt-28">
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Logo Centralizada e Aumentada */}
         <div className="flex flex-col items-center mb-12">
-          <div className="bg-slate-950/60 border border-white/10 p-6 sm:p-8 rounded-3xl mb-6 hover:border-brand-orange/40 transition-all shadow-xl">
-            <BrandLogo variant="footer" />
+          <div className="bg-white/5 p-6 rounded-2xl mb-6 hover:bg-white/10 transition-colors">
+            <Link to="/">
+              <img 
+                src={COMPANY_INFO.logo} 
+                alt={COMPANY_INFO.name} 
+                className="h-32 sm:h-48 w-auto object-contain" 
+                width="400" 
+                height="180" 
+              />
+            </Link>
           </div>
-          <p className="text-center max-w-lg text-gray-400 font-medium text-sm sm:text-base">
-            Referência em São Paulo - SP para serviços de chaveiro com excelência, rapidez e total segurança 24 horas.
+          <p className="text-center max-w-lg text-gray-400 font-medium">
+            Referência na Capital de São Paulo para serviços de chaveiro com excelência, rapidez e total segurança.
           </p>
-        </div>
-
-        {/* CENTRAL DE SERVIÇOS & ESPECIALIDADES (SITEMAP ESTRATÉGICO) */}
-        <div className="border-t border-white/10 pt-10 pb-8 my-8">
-          <div className="flex items-center gap-2 mb-6">
-            <div className="w-1.5 h-4 bg-brand-orange"></div>
-            <h3 className="text-white font-black uppercase tracking-wider text-xs sm:text-sm">
-              Especialidades Técnicas & Páginas Rápidas
-            </h3>
-          </div>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-3 text-xs">
-            <div>
-              <p className="text-brand-orange font-bold text-[10px] uppercase tracking-wider mb-2">Automotivo</p>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="/automotivo" className="hover:text-white transition-colors">Chaveiro Automotivo 24h</a></li>
-                <li><a href="/chave-presencial" className="hover:text-white transition-colors">Chave Presencial / Smart Key</a></li>
-                <li><a href="/chave-canivete" className="hover:text-white transition-colors">Chave Canivete Automotiva</a></li>
-                <li><a href="/chaves-codificadas" className="hover:text-white transition-colors">Chaves Codificadas / Chip</a></li>
-                <li><a href="/abertura-de-veiculos" className="hover:text-white transition-colors">Abertura de Veículos sem Danos</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-brand-orange font-bold text-[10px] uppercase tracking-wider mb-2">Residencial & Comercial</p>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="/troca-de-fechaduras" className="hover:text-white transition-colors">Troca de Fechaduras 24h</a></li>
-                <li><a href="/troca-de-fechaduras" className="hover:text-white transition-colors">Instalação Fechadura Digital</a></li>
-                <li><a href="/troca-de-fechaduras" className="hover:text-white transition-colors">Troca de Segredo & Cilindro</a></li>
-                <li><a href="/" className="hover:text-white transition-colors">Abertura de Portas & Portões</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-brand-orange font-bold text-[10px] uppercase tracking-wider mb-2">Motos & Urgência</p>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="/motos" className="hover:text-white transition-colors">Chaveiro de Motos / Smart Key</a></li>
-                <li><a href="/" className="hover:text-white transition-colors">Chaveiro Perto de Mim 24h</a></li>
-                <li><a href="/" className="hover:text-white transition-colors">Plantão Emergencial</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="text-brand-orange font-bold text-[10px] uppercase tracking-wider mb-2">Atendimento Regional</p>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="/chaveiro-tatuape" className="hover:text-white transition-colors font-semibold text-amber-400">Chaveiro Tatuapé 24h</a></li>
-                <li><span className="text-gray-300 font-medium">São Paulo Capital</span></li>
-                <li><span className="text-gray-300 font-medium">Grande São Paulo</span></li>
-                <li><span className="text-gray-300 font-medium">Atendimento Rápido no Local</span></li>
-              </ul>
-            </div>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-t border-white/5 pt-12">
@@ -190,26 +105,16 @@ const Footer: React.FC = () => {
               <div className="w-1 h-4 bg-brand-orange"></div> Contato
             </h3>
             <ul className="space-y-4">
-              {COMPANY_INFO.address && (
-                <li className="flex items-start gap-3 text-gray-300">
-                  <MapPin className="w-5 h-5 text-brand-orange flex-shrink-0 mt-1" />
-                  <span className="text-sm leading-relaxed">{COMPANY_INFO.address}</span>
-                </li>
-              )}
+              <li className="flex items-start gap-3 text-gray-300">
+                <MapPin className="w-5 h-5 text-brand-orange flex-shrink-0 mt-1" />
+                <span className="text-sm leading-relaxed">{COMPANY_INFO.address}</span>
+              </li>
               <li className="flex items-center gap-3 text-gray-300">
                 <Phone className="w-5 h-5 text-brand-orange flex-shrink-0" />
-                <a href={`tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`} className="hover:text-brand-orange transition-colors font-bold">
+                <a href={`tel:+55${COMPANY_INFO.phone.replace(/\D/g, '')}`} className="hover:text-brand-orange transition-colors font-bold">
                   {COMPANY_INFO.phone}
                 </a>
               </li>
-              {COMPANY_INFO.addressLink && (
-                <li className="flex items-center gap-3 text-gray-300">
-                  <MapPin className="w-5 h-5 text-brand-orange flex-shrink-0" />
-                  <a href={COMPANY_INFO.addressLink} target="_blank" rel="noopener noreferrer" className="hover:text-brand-orange transition-colors font-medium text-sm">
-                    Ver no Google Meu Negócio
-                  </a>
-                </li>
-              )}
             </ul>
           </div>
 
@@ -220,45 +125,59 @@ const Footer: React.FC = () => {
              </h3>
              <ul className="grid grid-cols-2 gap-y-3 text-sm">
                <li>
-                 <a href="#home" onClick={(e) => scrollToSection(e, 'home')} className="hover:text-brand-orange transition-colors">Início</a>
+                 <Link to="/" className="hover:text-brand-orange transition-colors">Início</Link>
                </li>
                <li>
-                 <a href="#services" onClick={(e) => scrollToSection(e, 'services')} className="hover:text-brand-orange transition-colors">Serviços</a>
+                 <Link to="/automotivo" className="hover:text-brand-orange transition-colors">Automotivo</Link>
                </li>
                <li>
-                 <a href="#testimonials" onClick={(e) => scrollToSection(e, 'testimonials')} className="hover:text-brand-orange transition-colors">Depoimentos</a>
+                 <Link to="/abertura-de-veiculos" className="hover:text-brand-orange transition-colors">Abertura de Veículos</Link>
+               </li>
+               <li>
+                 <Link to="/chaves-codificadas" className="hover:text-brand-orange transition-colors">Chaves Codificadas</Link>
+               </li>
+               <li>
+                 <Link to="/chaves-canivete" className="hover:text-brand-orange transition-colors">Chaves Canivete</Link>
+               </li>
+               <li>
+                 <Link to="/chaves-presencial" className="hover:text-brand-orange transition-colors">Chave Presencial</Link>
+               </li>
+               <li>
+                 <Link to="/fechaduras" className="hover:text-brand-orange transition-colors">Fechaduras</Link>
+               </li>
+               <li>
+                 <Link to="/#services" className="hover:text-brand-orange transition-colors text-left">Serviços</Link>
                </li>
                <li>
                   <button onClick={() => setActiveModal('about')} className="hover:text-brand-orange transition-colors text-left">Sobre Nós</button>
                </li>
                <li>
-                 <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="hover:text-brand-orange transition-colors">Contato</a>
-               </li>
-               <li>
-                 <button onClick={() => setActiveModal('terms')} className="hover:text-brand-orange transition-colors text-left">Termos</button>
+                  <button onClick={() => setActiveModal('terms')} className="hover:text-brand-orange transition-colors text-left">Termos</button>
                </li>
              </ul>
           </div>
 
+          {/* Social */}
           <div className="col-span-1">
             <h3 className="text-white font-bold mb-6 uppercase tracking-wider text-sm flex items-center gap-2">
-              <div className="w-1 h-4 bg-brand-orange"></div> Atendimento
+              <div className="w-1 h-4 bg-brand-orange"></div> Siga-nos
             </h3>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Equipe técnica disponível para atendimentos emergenciais em São Paulo capital e regiões metropolitanas.
-            </p>
-            <div className="flex items-center gap-2 text-brand-orange font-bold text-xs uppercase tracking-widest">
-              <div className="w-2 h-2 bg-brand-green rounded-full animate-pulse"></div>
-              Chaveiro de Plantão
+            <div className="flex gap-4">
+              <a href={COMPANY_INFO.instagram} target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center hover:bg-brand-orange hover:text-brand-slate transition-all group" aria-label="Visite nosso Instagram">
+                <Instagram className="w-6 h-6 group-hover:scale-110 transition-transform" />
+              </a>
             </div>
+            <p className="mt-4 text-xs text-gray-500 italic font-medium">
+              Atendimento ágil em toda a Capital de São Paulo (SP Capital).
+            </p>
           </div>
         </div>
 
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-500 font-bold uppercase tracking-widest gap-4">
           <div className="flex flex-col items-center md:items-start gap-2">
-            <p>© {new Date().getFullYear()} {COMPANY_INFO.name}. Todos os direitos reservados.</p>
-            <p className="normal-case tracking-normal font-black text-[12px] mt-1">
-              Feito por <a href="https://wa.me/5541999407934" target="_blank" rel="noopener noreferrer" className="text-white hover:text-brand-orange transition-all underline decoration-brand-orange decoration-2 underline-offset-4 bg-brand-orange/10 px-2 py-1 rounded">Alexandre Koheler</a>
+            <p>© {new Date().getFullYear()} {COMPANY_INFO.name}</p>
+            <p className="normal-case tracking-normal font-medium text-[9px] opacity-60">
+              Feito por <a href="https://wa.me/5541999407934" data-whatsapp="https://wa.me/5541999407934" target="_blank" rel="noopener noreferrer" className="hover:text-brand-orange transition-colors underline decoration-brand-orange/30 underline-offset-2">Alexandre Koheler</a>
             </p>
           </div>
           <div className="mt-4 md:mt-0 flex gap-6 items-center">
@@ -274,14 +193,14 @@ const Footer: React.FC = () => {
       {/* Modal Overlay */}
       <AnimatePresence>
         {activeModal && (
-          <m.div
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
             className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <m.div
+            <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -310,8 +229,8 @@ const Footer: React.FC = () => {
                   Fechar
                 </button>
               </div>
-            </m.div>
-          </m.div>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </footer>

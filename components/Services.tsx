@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { m } from 'framer-motion';
-import { CheckCircle2, ChevronRight } from 'lucide-react';
-import { SERVICES, COMPANY_INFO, navigateTo, ROUTES } from '../data';
-import SpotlightCard from './SpotlightCard';
+import { motion } from 'framer-motion';
+import { CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { SERVICES, COMPANY_INFO, getOptimizedImageUrl } from '../data';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -11,74 +11,146 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-interface ServicesProps {
-  city?: string;
-  whatsappMessageOverride?: string;
-}
+const AutoImageSlider: React.FC<{ images: string[]; title: string }> = ({ images, title }) => {
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [userControlled, setUserControlled] = React.useState(false);
 
-const Services: React.FC<ServicesProps> = ({ city, whatsappMessageOverride }) => {
-  const handleInternalNav = (e: React.MouseEvent, path: string) => {
+  React.useEffect(() => {
+    if (userControlled) return;
+
+    const timer = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [images.length, userControlled]);
+
+  const handleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
-    navigateTo(path);
+    setUserControlled(true);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+  };
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setUserControlled(true);
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + images.length) % images.length);
+  };
+
+  const handleDotClick = (e: React.MouseEvent, idx: number) => {
+    e.stopPropagation();
+    setUserControlled(true);
+    setCurrentIndex(idx);
   };
 
   return (
-    <section id="services" className="py-12 bg-transparent scroll-mt-28 relative">
-      <div className="container mx-auto px-4 max-w-7xl relative z-10">
+    <div className="relative w-full h-full group/slider">
+      {images.map((imgUrl, idx) => (
+        <div
+          key={idx}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            idx === currentIndex ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <img
+            src={getOptimizedImageUrl(imgUrl, 380, 60)}
+            alt={`${title} - foto ${idx + 1}`}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+          />
+        </div>
+      ))}
+
+      {/* Manual Arrow Controls (Visible on Hover / Accessible) */}
+      <button
+        onClick={handlePrev}
+        className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 active:scale-95 text-white p-2 rounded-full backdrop-blur-md transition-all duration-300 opacity-0 group-hover/slider:opacity-100 z-20 shadow-md border border-white/10"
+        aria-label="Foto anterior"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+
+      <button
+        onClick={handleNext}
+        className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 active:scale-95 text-white p-2 rounded-full backdrop-blur-md transition-all duration-300 opacity-0 group-hover/slider:opacity-100 z-20 shadow-md border border-white/10"
+        aria-label="Próxima foto"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
+
+      {/* Slider indicators */}
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-1.5 z-10">
+        {images.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={(e) => handleDotClick(e, idx)}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              idx === currentIndex ? 'bg-brand-orange w-4' : 'bg-white/60 hover:bg-white/90'
+            }`}
+            aria-label={`Ver foto ${idx + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Services: React.FC = () => {
+  const navigate = useNavigate();
+
+  const handleInternalNav = (e: React.MouseEvent, path: string) => {
+    e.stopPropagation(); // Evita disparar o link do WhatsApp do card pai
+    navigate(path);
+  };
+
+  return (
+    <section id="services" className="py-20 lg:py-24 bg-white scroll-mt-28">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-black text-brand-slate mb-4">Serviços Profissionais</h2>
+          <p className="text-gray-500 max-w-xl mx-auto font-medium">Atendimento rápido em toda a Capital de São Paulo com equipamentos de precisão.</p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {SERVICES.map((service, index) => {
-             const serviceMsg = whatsappMessageOverride || service.whatsappMessage;
-             const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(serviceMsg)}`;
-             const isSpecialTech = service.id === 2 || service.id === 11; // Chaveiro Automotivo & Abertura Técnica
+             const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(service.whatsappMessage)}`;
 
              return (
-              <m.div
+              <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                data-whatsapp={whatsappLink}
-                onClick={() => {
-                  if (service.link) {
-                    navigateTo(service.link);
-                  } else {
-                    window.open(whatsappLink, '_blank');
-                  }
-                }}
-                className="flex flex-col h-full"
+                onClick={() => service.id === 7 ? navigate('/abertura-de-veiculos') : window.open(whatsappLink, '_blank')}
+                data-whatsapp={service.id === 7 ? undefined : whatsappLink}
+                className="group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col h-full cursor-pointer"
               >
-                <SpotlightCard
-                  spotlightColor={isSpecialTech ? "rgba(245, 158, 11, 0.22)" : "rgba(255, 255, 255, 0.08)"}
-                  className={`group bg-slate-950/60 backdrop-blur-md rounded-[2rem] overflow-hidden transition-all duration-500 border ${
-                    isSpecialTech ? 'border-amber-500/25 shadow-[0_0_35px_rgba(245,158,11,0.08)]' : 'border-white/5'
-                  } hover:border-brand-orange/40 flex flex-col h-full cursor-pointer hover:shadow-[0_0_50px_rgba(245,158,11,0.2)] hover:-translate-y-1`}
-                >
                 <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={service.image} 
-                    alt={service.title}
-                    width="400"
-                    height="256"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                  <div className="absolute top-6 left-6 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/10">
-                    <service.icon className="w-7 h-7 text-brand-orange" />
+                  {service.images ? (
+                    <AutoImageSlider images={service.images} title={service.title} />
+                  ) : (
+                    <img 
+                      src={getOptimizedImageUrl(service.image, 380, 60)} 
+                      alt={service.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+                  <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/50 z-10 pointer-events-none">
+                    <service.icon className="w-7 h-7 text-brand-blue" />
                   </div>
                 </div>
 
                 <div className="p-8 flex flex-col flex-grow">
-                  <h3 className="text-2xl font-black text-white mb-4 group-hover:text-brand-orange transition-colors uppercase tracking-tight">
+                  <h3 className="text-2xl font-black text-brand-slate mb-4 group-hover:text-brand-blue transition-colors">
                     {service.title}
                   </h3>
                   
                   <ul className="space-y-4 mb-8 flex-grow">
                     {service.items.map((item, i) => (
-                      <li key={i} className="flex items-center text-gray-300 text-sm font-semibold">
-                        <CheckCircle2 className="w-5 h-5 text-brand-green mr-3 flex-shrink-0 filter drop-shadow-[0_0_2px_rgba(16,185,129,0.4)]" />
+                      <li key={i} className="flex items-center text-gray-600 text-sm font-semibold">
+                        <CheckCircle2 className="w-5 h-5 text-brand-green mr-3 flex-shrink-0" />
                         {item}
                       </li>
                     ))}
@@ -86,60 +158,51 @@ const Services: React.FC<ServicesProps> = ({ city, whatsappMessageOverride }) =>
 
                   <div className="mt-auto space-y-3">
                     {/* Botão Especial de Redirecionamento para Automotivo */}
-                    {(service.id === 2 || service.id === 11) && (
-                      <div className="grid grid-cols-2 gap-2 mb-1">
-                        <button 
-                          onClick={(e) => handleInternalNav(e, ROUTES.CHAVES_CODIFICADAS)}
-                          className="flex items-center justify-center gap-1 py-2 rounded-xl border border-white/10 text-white font-black text-[9px] uppercase tracking-wider hover:bg-white/10 hover:border-brand-orange/50 transition-all group/btn"
-                        >
-                          Codificadas
-                        </button>
-                        <button 
-                          onClick={(e) => handleInternalNav(e, ROUTES.CHAVE_CANIVETE)}
-                          className="flex items-center justify-center gap-1 py-2 rounded-xl border border-white/10 text-white font-black text-[9px] uppercase tracking-wider hover:bg-white/10 hover:border-brand-orange/50 transition-all group/btn"
-                        >
-                          Canivete
-                        </button>
-                        <button 
-                          onClick={(e) => handleInternalNav(e, ROUTES.CHAVE_PRESENCIAL)}
-                          className="col-span-2 flex items-center justify-center gap-1 py-2 rounded-xl border border-white/10 text-white font-black text-[9px] uppercase tracking-wider hover:bg-white/10 hover:border-brand-orange/50 transition-all group/btn"
-                        >
-                          Chave Presencial / Smart Key
-                        </button>
-                      </div>
-                    )}
-
-                    {/* Botão Especial de Redirecionamento para Troca de Fechaduras */}
-                    {service.id === 4 && (
+                    {service.id === 2 && (
                       <button 
-                        onClick={(e) => handleInternalNav(e, ROUTES.TROCA_FECHADURAS)}
-                        className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-white/10 text-white font-black text-xs uppercase tracking-widest hover:bg-white/10 hover:border-brand-orange/50 transition-all mb-1 group/btn"
+                        onClick={(e) => handleInternalNav(e, '/automotivo')}
+                        className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-brand-slate/10 text-brand-slate font-black text-xs uppercase tracking-widest hover:bg-brand-slate hover:text-white transition-all mb-1 group/btn"
                       >
-                        Ver Especialidades de Fechaduras
+                        Ver Especialidades Automotivas
                         <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
                       </button>
                     )}
 
-                    {/* Botão Oficial e Direto de CTA WhatsApp com link href real */}
-                    <a 
-                      href={whatsappLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-whatsapp={whatsappLink}
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20ba59] text-white w-full py-4 rounded-2xl font-black text-sm shadow-[0_10px_20px_rgba(37,211,102,0.2)] hover:shadow-[0_15px_30px_rgba(37,211,102,0.4)] transition-all group-hover:translate-y-[-2px] active:scale-[0.98]"
+                    {/* Botão Especial de Redirecionamento para Fechaduras */}
+                    {service.id === 4 && (
+                      <button 
+                        onClick={(e) => handleInternalNav(e, '/fechaduras')}
+                        className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-brand-slate/10 text-brand-slate font-black text-xs uppercase tracking-widest hover:bg-brand-slate hover:text-white transition-all mb-1 group/btn"
+                      >
+                        Ver Detalhes de Fechaduras
+                        <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      </button>
+                    )}
+
+                    {/* Botão Especial de Redirecionamento para Abertura de Veículos */}
+                    {service.id === 7 && (
+                      <button 
+                        onClick={(e) => handleInternalNav(e, '/abertura-de-veiculos')}
+                        className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-brand-slate/10 text-brand-slate font-black text-xs uppercase tracking-widest hover:bg-brand-slate hover:text-white transition-all mb-1 group/btn"
+                      >
+                        Ver Detalhes de Abertura
+                        <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                      </button>
+                    )}
+
+                    <div 
+                      className={`flex items-center justify-center gap-3 ${service.id === 7 ? 'bg-brand-slate text-white' : 'bg-[#25D366] text-white'} w-full py-4 rounded-2xl font-black text-sm shadow-[0_10px_20px_rgba(0,0,0,0.1)] hover:shadow-[0_15px_30px_rgba(0,0,0,0.2)] transition-all group-hover:translate-y-[-4px]`}
                     >
-                      <WhatsAppIcon className="w-5 h-5 fill-current flex-shrink-0" />
-                      <span>CHAMAR NO WHATSAPP</span>
-                    </a>
+                      {service.id === 7 ? <ChevronRight className="w-5 h-5" /> : <WhatsAppIcon className="w-5 h-5 fill-current" />}
+                      {service.id === 7 ? 'VER DETALHES DA ABERTURA' : 'CHAMAR NO WHATSAPP'}
+                    </div>
                     
-                    <div className="w-full mt-2 text-center text-brand-orange font-bold text-[10px] uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
+                    <div className="w-full mt-2 text-center text-brand-blue font-bold text-[10px] uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
                       Atendimento Imediato
                     </div>
                   </div>
                 </div>
-                </SpotlightCard>
-              </m.div>
+              </motion.div>
             );
           })}
         </div>

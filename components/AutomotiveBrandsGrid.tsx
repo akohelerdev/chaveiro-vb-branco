@@ -1,4 +1,7 @@
 import React from 'react';
+import { m } from 'framer-motion';
+import { BRAND_LANDING_PAGES } from '../brandLandingData';
+import { navigateTo } from '../data';
 
 interface AutomotiveBrandsGridProps {
   title?: string;
@@ -6,35 +9,114 @@ interface AutomotiveBrandsGridProps {
   className?: string;
 }
 
+// Logos que ficam nítidas em branco puro no fundo escuro
+const MONO_DARK_LOGOS = new Set([
+  'audi',
+  'jeep',
+  'kia',
+  'jaguar',
+  'citroen',
+  'volvo',
+  'nissan',
+  'renault',
+  'geely',
+  'toyota',
+  'mercedes-benz',
+]);
+
 export const AutomotiveBrandsGrid: React.FC<AutomotiveBrandsGridProps> = ({
   title = "TODOS OS MODELOS",
   subtitle = "ATENDEMOS TODAS AS MONTADORAS",
-  className = "py-12 md:py-16 px-4"
+  className = "py-12 md:py-16 px-2 sm:px-6"
 }) => {
   return (
-    <section className={`relative z-10 max-w-5xl mx-auto ${className}`}>
-      <div className="bg-slate-950/70 backdrop-blur-md border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 md:p-12 text-center text-white shadow-2xl hover:border-brand-orange/30 transition-all duration-300">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase italic mb-2 leading-tight text-white tracking-tight drop-shadow-md">
+    <section className={`relative z-10 max-w-6xl mx-auto ${className}`}>
+      <div className="text-center text-white">
+        <m.h2
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="text-3xl sm:text-4xl md:text-5xl font-black uppercase italic mb-2 leading-tight text-white tracking-tight drop-shadow-md"
+        >
           {title}
-        </h2>
+        </m.h2>
         <p className="text-brand-orange font-bold text-[11px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.35em] mb-8 sm:mb-10">
           {subtitle}
         </p>
-        
-        <div className="flex flex-col items-center justify-center">
-          <div className="bg-black/60 border border-white/5 p-4 sm:p-6 rounded-2xl max-w-xl w-full shadow-inner">
-            <img 
-              src="/assets/aistudio/marcas_atendidas_chaveiro_automotivo_3eae2650.webp" 
-              alt="Marcas e Montadoras Atendidas" 
-              className="w-full h-auto object-contain mx-auto"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <p className="mt-6 text-gray-300 font-black text-sm sm:text-base uppercase tracking-widest">
-            E OUTRAS
-          </p>
-        </div>
+
+        <nav
+          aria-label="Montadoras atendidas"
+          className="grid grid-cols-4 gap-2 sm:gap-5 md:gap-7 items-center justify-items-center"
+        >
+          {BRAND_LANDING_PAGES.map((brand, index) => {
+            const slug = brand.path.replace('/chaveiro-', '');
+            const isMonoDark = MONO_DARK_LOGOS.has(slug);
+
+            return (
+              <m.button
+                key={brand.path}
+                type="button"
+                onClick={() => navigateTo(brand.path)}
+                aria-label={`Chaveiro ${brand.name}`}
+                title={`Chaveiro ${brand.name}`}
+                initial={{ opacity: 0, y: 24, scale: 0.82 }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  scale: [0.82, 1.12, 1],
+                }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.6,
+                  delay: (index % 4) * 0.07,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                whileHover={{
+                  scale: 1.18,
+                  y: -4,
+                  transition: { type: 'spring', stiffness: 360, damping: 16 },
+                }}
+                whileTap={{ scale: 0.94 }}
+                className="group relative flex items-center justify-center p-1 bg-transparent border-0 outline-none cursor-pointer"
+              >
+                {slug === 'gwm' ? (
+                  <span className="font-bebas text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)] group-hover:text-amber-400 transition-colors select-none">
+                    GWM
+                  </span>
+                ) : slug === 'porsche' ? (
+                  <img
+                    src="/assets/brands/porsche.png"
+                    alt={`Chaveiro ${brand.name}`}
+                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 object-contain scale-[1.22] brightness-125 contrast-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] group-hover:drop-shadow-[0_0_18px_rgba(245,158,11,0.65)] transition-all duration-300"
+                    style={{ clipPath: 'inset(0 0 25% 0)' }}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                <img
+                    src={`/assets/brands/${slug}.png`}
+                    alt={`Chaveiro ${brand.name}`}
+                    className={`w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 object-contain transition-all duration-300 ${
+                      slug === 'mercedes-benz' ? 'scale-[1.45]' :
+                      slug === 'ram' ? 'scale-[1.28]' : ''
+                    } ${
+                      isMonoDark
+                        ? 'brightness-0 invert opacity-95 group-hover:opacity-100 group-hover:drop-shadow-[0_0_16px_rgba(255,255,255,0.75)]'
+                        : 'brightness-125 contrast-110 drop-shadow-[0_0_6px_rgba(255,255,255,0.42)] group-hover:drop-shadow-[0_0_18px_rgba(245,158,11,0.65)]'
+                    }`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </m.button>
+            );
+          })}
+        </nav>
+
+        <p className="mt-8 text-gray-400 font-bold text-xs sm:text-sm uppercase tracking-widest">
+          E TODAS AS DEMAIS MONTADORAS NACIONAIS E IMPORTADAS
+        </p>
       </div>
     </section>
   );
