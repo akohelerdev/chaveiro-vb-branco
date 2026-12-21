@@ -293,7 +293,7 @@ const App: React.FC = () => {
           </main>
 
           <Footer />
-          <FloatingWhatsApp />
+          <FloatingWhatsApp customMessage={activeBrand?.whatsappMessage} />
         </div>
       </div>
     </LazyMotion>
