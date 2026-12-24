@@ -98,7 +98,7 @@ export const AudiScrollShowcase: React.FC<AudiScrollShowcaseProps> = ({ brand })
               </p>
 
               {/* Barra de Progresso com Logo da Montadora em destaque claro */}
-              <div className="w-full max-w-md my-8">
+              <div className="w-full max-w-md my-14 sm:my-20">
                 <div className="relative h-3 sm:h-3.5 bg-white/20 rounded-full overflow-visible backdrop-blur-sm">
                   <m.div
                     style={{ width: barWidth }}
