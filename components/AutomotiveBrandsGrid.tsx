@@ -101,7 +101,9 @@ export const AutomotiveBrandsGrid: React.FC<AutomotiveBrandsGridProps> = ({
                       slug === 'mercedes-benz' ? 'scale-[1.45]' :
                       slug === 'ram' ? 'scale-[1.28]' : ''
                     } ${
-                      isMonoDark
+                      slug === 'volkswagen'
+                        ? 'brightness-0 invert opacity-85 contrast-125 drop-shadow-[0_0_10px_rgba(226,232,240,0.85)] group-hover:opacity-100 group-hover:drop-shadow-[0_0_18px_rgba(226,232,240,0.95)]'
+                        : isMonoDark
                         ? 'brightness-0 invert opacity-95 group-hover:opacity-100 group-hover:drop-shadow-[0_0_16px_rgba(255,255,255,0.75)]'
                         : 'brightness-125 contrast-110 drop-shadow-[0_0_6px_rgba(255,255,255,0.42)] group-hover:drop-shadow-[0_0_18px_rgba(245,158,11,0.65)]'
                     }`}

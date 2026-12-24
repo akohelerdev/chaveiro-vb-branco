@@ -94,7 +94,9 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
                         src={brand.id === 'bmw' ? '/assets/brands/bmw.webp' : `/assets/brands/${brand.id}.png`}
                         alt={`Logo ${brand.name}`}
                         className={`relative z-10 w-36 h-36 sm:w-44 sm:h-44 object-contain ${
-                          isMonoDark
+                          brand.id === 'volkswagen'
+                            ? 'brightness-0 invert opacity-85 contrast-125 drop-shadow-[0_0_14px_rgba(226,232,240,0.85)]'
+                            : isMonoDark
                             ? 'brightness-0 invert opacity-95 drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]'
                             : brand.id === 'bmw'
                             ? 'drop-shadow-[0_0_22px_rgba(255,255,255,0.45)]'

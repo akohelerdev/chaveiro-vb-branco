@@ -208,7 +208,11 @@ const App: React.FC = () => {
         </div>
 
         <div className="relative z-10">
-          <StickyBar />
+          <StickyBar
+            activeBrandName={activeBrand?.name}
+            activeBrandLogo={activeBrand ? `/assets/brands/${activeBrand.id}.png` : undefined}
+            hideCallButton={Boolean(activeBrand)}
+          />
           
           <main>
             {activeBrand ? (

@@ -10,13 +10,37 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const StickyBar: React.FC = () => {
+const MONO_DARK_LOGOS = new Set([
+  'audi',
+  'citroen',
+  'geely',
+  'jaguar',
+  'jeep',
+  'kia',
+  'nissan',
+  'peugeot',
+  'ram',
+  'renault',
+  'toyota',
+  'volkswagen',
+  'volvo',
+]);
+
+interface StickyBarProps {
+  activeBrandName?: string;
+  activeBrandLogo?: string;
+  hideCallButton?: boolean;
+}
+
+const StickyBar: React.FC<StickyBarProps> = ({ activeBrandName, activeBrandLogo, hideCallButton }) => {
   const whatsappLink = `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(COMPANY_INFO.whatsappMessage)}`;
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [isPastHero, setIsPastHero] = useState<boolean>(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+      setIsPastHero(window.scrollY > 520);
     };
 
     handleScroll();
@@ -33,16 +57,16 @@ const StickyBar: React.FC = () => {
     <nav 
       className={`fixed top-0 left-0 w-full z-[60] transition-all duration-300 ease-out border-b ${
         isScrolled
-          ? 'bg-gradient-to-r from-[#040B1B]/85 via-[#0B1E47]/80 to-[#040B1B]/85 backdrop-blur-xl border-slate-300/20 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_0_25px_rgba(29,78,216,0.28)] h-[76px] sm:h-[84px]'
-          : 'bg-gradient-to-r from-[#061026]/95 via-[#0E2454]/95 to-[#061026]/95 backdrop-blur-md border-[#D4AF37]/35 shadow-[0_6px_25px_rgba(0,0,0,0.5)] h-[84px] sm:h-[94px]'
+          ? 'bg-gradient-to-r from-[#1c0205]/75 via-[#38060d]/70 to-[#1c0205]/75 backdrop-blur-xl border-amber-500/25 shadow-[0_12px_36px_rgba(0,0,0,0.65),0_0_25px_rgba(180,25,45,0.25)] h-[76px] sm:h-[84px]'
+          : 'bg-gradient-to-r from-[#240307]/95 via-[#4a0912]/95 to-[#240307]/95 backdrop-blur-md border-amber-500/35 shadow-[0_6px_25px_rgba(0,0,0,0.5)] h-[84px] sm:h-[94px]'
       }`}
     >
-      {/* Metallic edge highlight line top (Silver) and bottom (Gold) */}
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200/50 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent pointer-events-none" />
+      {/* Metallic edge highlight line top and bottom */}
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-red-400/40 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent pointer-events-none" />
 
       {/* Subtle ambient metallic glow reflections */}
-      <div className="absolute -top-10 left-12 w-48 h-24 bg-blue-500/20 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -top-10 left-12 w-48 h-24 bg-red-600/20 rounded-full blur-2xl pointer-events-none" />
       <div className="absolute -top-10 right-20 w-48 h-24 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 flex justify-between items-center h-full relative z-10">
@@ -79,16 +103,40 @@ const StickyBar: React.FC = () => {
           </div>
         </div>
 
+        {activeBrandLogo && isPastHero && (
+          <div className="flex-1 flex items-center justify-center gap-2 px-2 pointer-events-none">
+            <span className="font-['Bebas_Neue',sans-serif] text-lg sm:text-xl tracking-[0.1em] uppercase bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(245,184,0,0.5)] animate-pulse whitespace-nowrap leading-none">
+              Especialista
+            </span>
+            <img
+              src={activeBrandLogo}
+              alt={activeBrandName || 'Logo da montadora'}
+              width="56"
+              height="56"
+              decoding="async"
+              className={`h-11 sm:h-14 w-auto object-contain ${
+                activeBrandLogo.endsWith('/volkswagen.png')
+                  ? 'brightness-0 invert opacity-85 contrast-125 drop-shadow-[0_0_10px_rgba(226,232,240,0.85)]'
+                  : MONO_DARK_LOGOS.has((activeBrandLogo.split('/').pop() || '').replace('.png', ''))
+                  ? 'brightness-0 invert opacity-95'
+                  : 'brightness-125 contrast-110 drop-shadow-[0_0_6px_rgba(255,255,255,0.42)]'
+              }`}
+            />
+          </div>
+        )}
+
         {/* Action CTAs */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <a 
-            href={`tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`} 
-            className="flex items-center gap-2 bg-gradient-to-b from-[#5c0c16]/75 to-[#3b060d]/75 hover:from-[#6f101c]/90 hover:to-[#4a0811]/90 text-amber-200 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-black text-xs border border-amber-400/40 hover:border-amber-400/80 shadow-[0_0_15px_rgba(217,119,6,0.15)] uppercase tracking-widest transition-all active:scale-95"
-            aria-label="Ligar para o chaveiro"
-          >
-            <Phone className="w-4 h-4 text-amber-400 fill-amber-400/30" />
-            <span className="hidden sm:inline">LIGAR</span>
-          </a>
+          {!hideCallButton && (
+            <a 
+              href={`tel:${COMPANY_INFO.phone.replace(/\D/g, '')}`} 
+              className="flex items-center gap-2 bg-gradient-to-b from-[#5c0c16]/75 to-[#3b060d]/75 hover:from-[#6f101c]/90 hover:to-[#4a0811]/90 text-amber-200 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl font-black text-xs border border-amber-400/40 hover:border-amber-400/80 shadow-[0_0_15px_rgba(217,119,6,0.15)] uppercase tracking-widest transition-all active:scale-95"
+              aria-label="Ligar para o chaveiro"
+            >
+              <Phone className="w-4 h-4 text-amber-400 fill-amber-400/30" />
+              <span className="hidden sm:inline">LIGAR</span>
+            </a>
+          )}
 
           <a 
             href={whatsappLink} 
