@@ -15,6 +15,7 @@ import {
   Camera
 } from 'lucide-react';
 import { COMPANY_INFO, GALLERY_IMAGES, ROUTES } from '../data';
+import { AudiScrollShowcase } from './AudiScrollShowcase';
 import { BRAND_LANDING_PAGES, BrandLandingConfig } from '../brandLandingData';
 import HeroPhotoCard from './HeroPhotoCard';
 import { AmbientGridBackground } from './ui/AmbientGridBackground';
@@ -253,6 +254,9 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
           ))}
         </div>
       </section>
+
+      {/* EXPERIÊNCIA SCROLL CINEMATOGRÁFICA (TODAS AS MONTADORAS) */}
+      <AudiScrollShowcase brand={brand} whatsappLink={whatsappLink} />
 
       {/* MODELOS ATENDIDOS (RELEVÂNCIA DE PALAVRAS-CHAVE POR MODELO) */}
       <section className="py-12 md:py-16 px-4 max-w-6xl mx-auto">
