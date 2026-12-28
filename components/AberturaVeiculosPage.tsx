@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect } from 'react';
 import { m } from 'framer-motion';
 import { 
@@ -34,7 +34,6 @@ const AberturaVeiculosPage: React.FC = () => {
     "/assets/prime/trabalho-10.jpg",
     "/assets/prime/trabalho-12.jpg",
     "/assets/prime/trabalho-01.jpg",
-    "/assets/prime/trabalho-03.jpg",
     "/assets/prime/trabalho-05.jpg",
     "/assets/prime/trabalho-07.jpg",
     "/assets/prime/trabalho-11.jpg",

@@ -1,4 +1,4 @@
-import { Key, Car, Wrench, Shield, Home, Clock, MapPin, Star, Bike, Unlock, ShieldCheck } from 'lucide-react';
+﻿import { Key, Car, Wrench, Shield, Home, Clock, MapPin, Star, Bike, Unlock, ShieldCheck } from 'lucide-react';
 import { ServiceItem, Testimonial, Stat, FaqItem } from './types';
 
 
@@ -95,7 +95,6 @@ export const SERVICES: ServiceItem[] = [
 
 export const PRIME_GALLERY_ODD = [
   "/assets/prime/trabalho-01.jpg",
-  "/assets/prime/trabalho-03.jpg",
   "/assets/prime/trabalho-05.jpg",
   "/assets/prime/trabalho-07.jpg",
   "/assets/prime/trabalho-11.jpg",
