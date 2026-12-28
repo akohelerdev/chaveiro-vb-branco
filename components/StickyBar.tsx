@@ -104,17 +104,14 @@ const StickyBar: React.FC<StickyBarProps> = ({ activeBrandName, activeBrandLogo,
         </div>
 
         {activeBrandLogo && isPastHero && (
-          <div className="flex-1 flex items-center justify-center gap-2 px-2 pointer-events-none">
-            <span className="font-['Bebas_Neue',sans-serif] text-lg sm:text-xl tracking-[0.1em] uppercase bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(245,184,0,0.5)] animate-pulse whitespace-nowrap leading-none">
-              Especialista
-            </span>
+          <div className="flex-1 flex flex-col items-center justify-center gap-0.5 px-1 pointer-events-none">
             <img
               src={activeBrandLogo}
               alt={activeBrandName || 'Logo da montadora'}
-              width="56"
-              height="56"
+              width="48"
+              height="48"
               decoding="async"
-              className={`h-11 sm:h-14 w-auto object-contain ${
+              className={`h-8 sm:h-11 w-auto object-contain ${
                 activeBrandLogo.endsWith('/volkswagen.png')
                   ? 'brightness-0 invert opacity-85 contrast-125 drop-shadow-[0_0_10px_rgba(226,232,240,0.85)]'
                   : MONO_DARK_LOGOS.has((activeBrandLogo.split('/').pop() || '').replace('.png', ''))
@@ -122,6 +119,9 @@ const StickyBar: React.FC<StickyBarProps> = ({ activeBrandName, activeBrandLogo,
                   : 'brightness-125 contrast-110 drop-shadow-[0_0_6px_rgba(255,255,255,0.42)]'
               }`}
             />
+            <span className="text-[8px] sm:text-[9px] font-bold tracking-[0.16em] uppercase text-amber-300/95 whitespace-nowrap leading-none">
+              Especialista
+            </span>
           </div>
         )}
 
