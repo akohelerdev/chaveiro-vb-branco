@@ -5534,38 +5534,133 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
         id: 901,
         name: 'Carlos Eduardo M.',
         location: 'Atendimento Local',
-        image: '/logo.png',
-        text: 'Perdi a chave do meu Suzuki e o atendimento no local foi rápido e impecável. Chave codificada na hora.',
+        text: 'Tranquei a chave do meu Suzuki Grand Vitara no porta-malas e o técnico chegou rápido, abriu sem deixar nenhuma marca na porta.',
         rating: 5,
+        image: '',
+        ownerReply: 'Obrigado pela confiança, Carlos! Cuidar do veículo sem deixar marcas é sempre nossa prioridade.'
       },
+      {
+        id: 902,
+        name: 'Rafael T. Oliveira',
+        location: 'Atendimento Local',
+        text: 'Comprei um Suzuki Jimny Sierra seminovo com apenas uma chave. Fizeram a cópia presencial idêntica à original e testaram tudo na hora.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Ficamos muito felizes com sua avaliação, Rafael! Conte sempre conosco.'
+      },
+      {
+        id: 903,
+        name: 'Mariana S. Costa',
+        location: 'Atendimento Local',
+        text: 'Perdi a única chave do meu Suzuki Vitara. Achei que precisaria de guincho até a concessionária, mas resolveram tudo no local com garantia.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Agradecemos o retorno, Mariana! Atendimento ágil e sem burocracia.'
+      },
+      {
+        id: 904,
+        name: 'Bruno H. Almeida',
+        location: 'Atendimento Local',
+        text: 'Solicitei a codificação da chave reserva do meu S-Cross. Serviço muito profissional, preço justo e funcionamento perfeito.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Muito obrigado pelo feedback, Bruno! Estamos sempre à disposição.'
+      },
+      {
+        id: 905,
+        name: 'Felipe N. Cardoso',
+        location: 'Atendimento Local',
+        text: 'A chave presencial do meu Suzuki Swift parou de reconhecer. Trocaram e reprogramaram com precisão e transparência.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Obrigado pela recomendação, Felipe! Um grande abraço.'
+      },
+      {
+        id: 906,
+        name: 'Gustavo R. Mendes',
+        location: 'Atendimento Local',
+        text: 'Precisei de abertura emergencial no meu Jimny à noite. Atendimento educado, rápido e sem forçar vidro ou borracha.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Nosso plantão 24h está sempre pronto para emergências, Gustavo!'
+      },
+      {
+        id: 907,
+        name: 'Thiago L. Ferreira',
+        location: 'Atendimento Local',
+        text: 'Fiz a segunda chave do meu SX4. Tudo muito bem organizado e testado na minha frente antes de finalizar.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Valeu pela confiança, Thiago! Conte sempre com nossa equipe.'
+      },
+      {
+        id: 908,
+        name: 'Daniela P. Rocha',
+        location: 'Atendimento Local',
+        text: 'Excelente atendimento para meu Grand Vitara. Resolveram a perda total sem enrolação e entregaram funcionando 100%.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Muito obrigado pela avaliação, Daniela! Sempre às ordens.'
+      }
     ],
     services: [
       {
-        title: 'Abertura de Suzuki Sem Danos',
-        description: 'Destravamento técnico especializado para veículos Suzuki sem riscos ou danos à lataria e fechadura.',
-        highlights: ['Atendimento móvel 24h', 'Sem danos à pintura ou vidro', 'Equipamento profissional'],
+        title: 'Abertura de Carro Suzuki Sem Danos',
+        description:
+          'Precisa abrir Suzuki trancado ou destravar Suzuki com a chave dentro? Nossa unidade móvel realiza abertura de veículo Suzuki com ferramentas de precisão, sem riscar pintura ou danificar borrachas.',
+        highlights: ['Atendimento móvel para abertura', 'Destravamento técnico sem riscos', 'Plantão emergencial 24h']
       },
       {
-        title: 'Codificação e Chave Presencial',
-        description: 'Programação de chave presencial (Smart Key), canivete e transponder para toda a linha Suzuki.',
-        highlights: ['Chave presencial e canivete', 'Programação no local', 'Teste completo de partida'],
+        title: 'Codificação e Programação de Chave Suzuki',
+        description:
+          'Serviço completo para codificar chave Suzuki e programar chave Suzuki presencial ou canivete com equipamentos de última geração e teste completo no veículo.',
+        highlights: ['Equipamentos de alta precisão', 'Chave presencial e telecomando', 'Sem necessidade de guincho']
       },
       {
-        title: 'Perda Total e Chave Reserva',
-        description: 'Confecção de chave do zero mesmo sem a original e cópia preventiva com acabamento padrão original.',
-        highlights: ['Solução sem chave original', 'Cópia reserva rápida', 'Garantia de funcionamento'],
+        title: 'Todas as Chaves Perdidas Suzuki',
+        description:
+          'Chave Suzuki perdida? Se você perdeu a chave do Suzuki, fazemos chave Suzuki sem a original com procedimento seguro, desativando chaves perdidas do sistema.',
+        highlights: ['Confeccionar chave Suzuki do zero', 'Bloqueio de chave extraviada', 'Segurança total para o veículo']
       },
+      {
+        title: 'Fazer Chave Reserva e Duplicar Chave Suzuki',
+        description:
+          'Evite emergências fazendo cópia de chave codificada Suzuki. Duplicamos sua chave com acabamento padrão original, corte preciso da lâmina de emergência e garantia.',
+        highlights: ['Cópia de chave codificada Suzuki', 'Corte pantográfico de precisão', 'Garantia de funcionamento']
+      }
     ],
     faqs: [
       {
-        question: 'Vocês fazem chave para Suzuki mesmo sem a chave original?',
-        answer: 'Sim! Realizamos a abertura, corte da lâmina e codificação completa da nova chave Suzuki no local.',
+        question: 'Vocês fazem chave Suzuki sem a original em caso de perda total?',
+        answer:
+          'Sim. Em casos de todas as chaves perdidas Suzuki, realizamos todo o procedimento técnico para confeccionar chave Suzuki do zero, programar a nova chave e invalidar a chave perdida.'
       },
       {
-        question: 'Quanto tempo leva para codificar uma chave Suzuki?',
-        answer: 'Na maioria dos modelos Suzuki, o serviço completo é feito no local em cerca de 40 a 90 minutos.',
+        question: 'É seguro contratar abertura de veículo Suzuki trancado?',
+        answer:
+          'Totalmente seguro. Nossa unidade móvel utiliza técnicas e ferramentas específicas para abrir Suzuki trancado sem forçar portas, sem marcar o vidro e sem danificar o sistema de travas.'
       },
-    ],
+      {
+        question: 'Quais modelos Suzuki vocês atendem para codificação e chave reserva?',
+        answer:
+          'Atendemos os principais modelos da linha: Suzuki Vitara, Grand Vitara, Jimny, Jimny Sierra, S-Cross, Swift e SX4, tanto para abertura móvel quanto para duplicar chave Suzuki e programar chave presencial.'
+      },
+      {
+        question: 'Preciso levar o Suzuki de guincho até uma concessionária?',
+        answer:
+          'Não. Nosso chaveiro automotivo para Suzuki avalia o caso pelo WhatsApp e cuida de todo o procedimento técnico no local sem você depender de guincho.'
+      },
+      {
+        question: 'Como funciona o atendimento para fazer chave codificada Suzuki?',
+        answer:
+          'Para a abertura do carro vamos até você com atendimento móvel 24h. Para codificação ou confecção em perda total, avaliamos ano e modelo pelo WhatsApp com total transparência e garantia.'
+      },
+      {
+        question: 'Vocês são concessionária oficial da Suzuki?',
+        answer:
+          'Não. Somos um chaveiro automotivo independente especializado em veículos nacionais e importados, oferecendo atendimento dedicado e ótimo custo-benefício.'
+      }
+    ]
   },
   {
     id: 'subaru',
@@ -5590,41 +5685,136 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     videos: [],
     testimonials: [
       {
-        id: 901,
-        name: 'Carlos Eduardo M.',
+        id: 951,
+        name: 'Henrique V. Barros',
         location: 'Atendimento Local',
-        image: '/logo.png',
-        text: 'Perdi a chave do meu Subaru e o atendimento no local foi rápido e impecável. Chave codificada na hora.',
+        text: 'Deixei a chave do meu Subaru Forester dentro do carro. O técnico chegou rápido, abriu sem deixar nenhum risco e resolveu tudo com muita atenção.',
         rating: 5,
+        image: '',
+        ownerReply: 'Obrigado pela confiança, Henrique! Preservar o veículo sem marcas é nossa prioridade.'
       },
+      {
+        id: 952,
+        name: 'Rodrigo A. Teixeira',
+        location: 'Atendimento Local',
+        text: 'Comprei um Subaru XV que veio só com uma chave. Explicaram todo o processo e a chave presencial reserva ficou idêntica à original.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Ficamos muito felizes com a sua avaliação, Rodrigo! Conte sempre conosco.'
+      },
+      {
+        id: 953,
+        name: 'Marcelo F. Duarte',
+        location: 'Atendimento Local',
+        text: 'Perdi a única chave do meu Subaru Outback. Fizeram a programação do zero no local sem precisar chamar guincho.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Agradecemos o retorno, Marcelo! É um prazer atender com precisão e agilidade.'
+      },
+      {
+        id: 954,
+        name: 'André L. Santana',
+        location: 'Atendimento Local',
+        text: 'Solicitei a cópia da chave do meu WRX. Atendimento muito profissional, valor justo e tudo testado na hora.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Muito obrigado pelo feedback, André! Estamos à disposição sempre que precisar.'
+      },
+      {
+        id: 955,
+        name: 'Lucas M. Ribeiro',
+        location: 'Atendimento Local',
+        text: 'A chave do meu Impreza parou de responder e outros lugares não mexiam. Aqui resolveram com segurança e rapidez.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Obrigado pela recomendação, Lucas! Um grande abraço da nossa equipe.'
+      },
+      {
+        id: 956,
+        name: 'Eduardo C. Vieira',
+        location: 'Atendimento Local',
+        text: 'Precisei destravar meu Legacy de madrugada. Serviço limpo, sem forçar vidro nem borracha.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Nosso plantão 24h está sempre pronto, Eduardo. Muito obrigado!'
+      },
+      {
+        id: 957,
+        name: 'Fernando G. Lopes',
+        location: 'Atendimento Local',
+        text: 'Fiz a segunda chave do meu Subaru Crosstrek. Tudo bem organizado e funcionamento impecável.',
+        rating: 5,
+        image: '',
+        ownerReply: 'Valeu pela confiança, Fernando! Conte conosco sempre.'
+      },
+      {
+        id: 958,
+        name: 'Patrícia S. Nogueira',
+        location: 'Atendimento Local',
+        text: 'Excelente atendimento do início ao fim para o meu Forester. Recomendo muito!',
+        rating: 5,
+        image: '',
+        ownerReply: 'Muito obrigado pela avaliação, Patrícia! Sempre às ordens.'
+      }
     ],
     services: [
       {
-        title: 'Abertura de Subaru Sem Danos',
-        description: 'Destravamento técnico especializado para veículos Subaru sem riscos ou danos à lataria e fechadura.',
-        highlights: ['Atendimento móvel 24h', 'Sem danos à pintura ou vidro', 'Equipamento profissional'],
+        title: 'Abertura de Carro Subaru Sem Danos',
+        description:
+          'Precisa abrir Subaru trancado ou destravar Subaru com a chave dentro? Nossa unidade móvel realiza abertura de veículo Subaru com ferramentas de precisão, sem riscar pintura ou danificar borrachas.',
+        highlights: ['Atendimento móvel para abertura', 'Destravamento técnico sem riscos', 'Plantão emergencial 24h']
       },
       {
-        title: 'Codificação e Chave Presencial',
-        description: 'Programação de chave presencial (Smart Key), canivete e transponder para toda a linha Subaru.',
-        highlights: ['Chave presencial e canivete', 'Programação no local', 'Teste completo de partida'],
+        title: 'Codificação e Programação de Chave Subaru',
+        description:
+          'Serviço completo para codificar chave Subaru e programar chave Subaru presencial com equipamentos de última geração e teste completo no veículo.',
+        highlights: ['Equipamentos de alta precisão', 'Chave presencial e telecomando', 'Sem necessidade de guincho']
       },
       {
-        title: 'Perda Total e Chave Reserva',
-        description: 'Confecção de chave do zero mesmo sem a original e cópia preventiva com acabamento padrão original.',
-        highlights: ['Solução sem chave original', 'Cópia reserva rápida', 'Garantia de funcionamento'],
+        title: 'Todas as Chaves Perdidas Subaru',
+        description:
+          'Chave Subaru perdida? Se você perdeu a chave do Subaru, fazemos chave Subaru sem a original com procedimento seguro, desativando chaves perdidas do sistema.',
+        highlights: ['Confeccionar chave Subaru do zero', 'Bloqueio de chave extraviada', 'Segurança total para o veículo']
       },
+      {
+        title: 'Fazer Chave Reserva e Duplicar Chave Subaru',
+        description:
+          'Evite emergências fazendo cópia de chave codificada Subaru. Duplicamos sua chave com acabamento padrão original, corte preciso da lâmina de emergência e garantia.',
+        highlights: ['Cópia de chave codificada Subaru', 'Corte pantográfico de precisão', 'Garantia de funcionamento']
+      }
     ],
     faqs: [
       {
-        question: 'Vocês fazem chave para Subaru mesmo sem a chave original?',
-        answer: 'Sim! Realizamos a abertura, corte da lâmina e codificação completa da nova chave Subaru no local.',
+        question: 'Vocês fazem chave Subaru sem a original em caso de perda total?',
+        answer:
+          'Sim. Em casos de todas as chaves perdidas Subaru, realizamos todo o procedimento técnico para confeccionar chave Subaru do zero, programar a nova chave e invalidar a chave perdida.'
       },
       {
-        question: 'Quanto tempo leva para codificar uma chave Subaru?',
-        answer: 'Na maioria dos modelos Subaru, o serviço completo é feito no local em cerca de 40 a 90 minutos.',
+        question: 'É seguro contratar abertura de veículo Subaru trancado?',
+        answer:
+          'Totalmente seguro. Nossa unidade móvel utiliza técnicas e ferramentas específicas para abrir Subaru trancado sem forçar portas, sem marcar o vidro e sem danificar o sistema de travas.'
       },
-    ],
+      {
+        question: 'Quais modelos Subaru vocês atendem para codificação e chave reserva?',
+        answer:
+          'Atendemos os principais modelos da linha: Subaru Forester, XV, Outback, Impreza, WRX, Legacy e Crosstrek, tanto para abertura móvel quanto para duplicar chave Subaru e programar chave presencial.'
+      },
+      {
+        question: 'Preciso levar o Subaru de guincho até uma concessionária?',
+        answer:
+          'Não. Nosso chaveiro automotivo para Subaru avalia o caso pelo WhatsApp e cuida de todo o procedimento técnico no local sem você depender de guincho.'
+      },
+      {
+        question: 'Como funciona o atendimento para fazer chave codificada Subaru?',
+        answer:
+          'Para a abertura do carro vamos até você com atendimento móvel 24h. Para codificação ou confecção em perda total, avaliamos ano e modelo pelo WhatsApp com total transparência e garantia.'
+      },
+      {
+        question: 'Vocês são concessionária oficial da Subaru?',
+        answer:
+          'Não. Somos um chaveiro automotivo independente especializado em veículos importados, oferecendo atendimento dedicado e ótimo custo-benefício.'
+      }
+    ]
   },
 ];
 

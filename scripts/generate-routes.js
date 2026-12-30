@@ -154,6 +154,26 @@ const ROUTE_META = {
       }
     ]
   },
+  'chaveiro-suzuki': {
+    title: 'Chaveiro Automotivo Suzuki 24h | Abertura e Codificação',
+    description: 'Chaveiro especializado em Suzuki: atendimento móvel para abertura de Suzuki trancado sem danos, codificação e programação de chave Suzuki, perda total e chave reserva.',
+    serviceName: 'Chaveiro Automotivo Suzuki',
+    breadcrumbName: 'Chaveiro Suzuki',
+    faqs: [
+      { q: 'Vocês fazem chave Suzuki sem a original em caso de perda total?', a: 'Sim. Confeccionamos e programamos chave Suzuki do zero com segurança e desativamos a chave extraviada.' },
+      { q: 'Quais modelos Suzuki vocês atendem?', a: 'Atendemos Suzuki Vitara, Grand Vitara, Jimny, Jimny Sierra, S-Cross, Swift e SX4.' }
+    ]
+  },
+  'chaveiro-subaru': {
+    title: 'Chaveiro Automotivo Subaru 24h | Abertura e Codificação',
+    description: 'Chaveiro especializado em Subaru: atendimento móvel para abertura de Subaru trancado sem danos, codificação e programação de chave Subaru, perda total e chave reserva.',
+    serviceName: 'Chaveiro Automotivo Subaru',
+    breadcrumbName: 'Chaveiro Subaru',
+    faqs: [
+      { q: 'Vocês fazem chave Subaru sem a original em caso de perda total?', a: 'Sim. Confeccionamos e programamos chave Subaru do zero com segurança e desativamos a chave extraviada.' },
+      { q: 'Quais modelos Subaru vocês atendem?', a: 'Atendemos Subaru Forester, XV, Outback, Impreza, WRX, Legacy e Crosstrek.' }
+    ]
+  },
   'chaveiro-porsche': {
     title: 'Chaveiro Automotivo Porsche 24h em São Paulo | Abertura e Codificação | Chaveiro VB',
     description: 'Chaveiro especializado em Porsche: atendimento móvel para abertura de Porsche trancado sem danos, codificação e programação de chave Porsche, perda total sem a original e chave reserva.',
