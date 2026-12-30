@@ -61,7 +61,7 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
       {/* HERO DEDICADO DA MONTADORA */}
       <section className="relative pt-24 sm:pt-28 pb-16 bg-[#07142B] overflow-hidden">
         {isPremiumShowcase && <AmbientGridBackground />}
-        <img
+        <img loading="lazy" 
           src="/assets/aistudio/chaveiro_agora_88cbcb07.webp"
           alt=""
           className="absolute inset-0 w-full h-full object-cover z-0"
@@ -90,7 +90,7 @@ export const BrandLandingPage: React.FC<BrandLandingPageProps> = ({ brand }) => 
                         GWM
                       </span>
                     ) : (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={brand.id === 'bmw' ? '/assets/brands/bmw.webp' : `/assets/brands/${brand.id}.png`}
                         alt={`Logo ${brand.name}`}
                         className={`relative z-10 w-36 h-36 sm:w-44 sm:h-44 object-contain ${

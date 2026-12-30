@@ -1,4 +1,4 @@
-﻿import React, { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { m } from 'framer-motion';
 import { 
   Phone, ShieldCheck, Car, Wrench, 
@@ -136,7 +136,6 @@ const ChaveCanivetePage: React.FC = () => {
     "/assets/prime/trabalho-05.jpg",
     "/assets/prime/trabalho-07.jpg",
     "/assets/prime/trabalho-11.jpg",
-    "/assets/prime/trabalho-13.jpg",
     "/assets/aistudio/chaveiro__14__81843189.webp",
     "/assets/aistudio/chaveiro__15__dda6cb28.webp",
     "/assets/aistudio/chaveiro__13__366ecc04.webp",
@@ -252,7 +251,7 @@ const ChaveCanivetePage: React.FC = () => {
                   "REPARO DE CHAVE CANIVETE QUE PAROU DE FUNCIONAR",
                   "CÓPIA DE CHAVE CANIVETE",
                   "CODIFICAÇÃO DE CHAVE CANIVETE",
-                  "TRANSFORMAR CHAVE COMUM EM CANIVETE",
+                  "TRANSFORMAR CHAVE COMUM EM CANIVETE"
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-4">
                     <div className="w-6 h-6 bg-brand-orange rounded-full flex items-center justify-center flex-shrink-0">
@@ -358,7 +357,7 @@ const ChaveCanivetePage: React.FC = () => {
                { label: "CHAVEIRO IDENTIFICADO", icon: ShieldCheck },
                { label: "NACIONAIS & IMPORTADOS", icon: Car },
                { label: "TÉCNICA LIMPA", icon: Wrench },
-               { label: "CHEGAMOS RÁPIDO", icon: Clock },
+               { label: "CHEGAMOS RÁPIDO", icon: Clock }
              ].map((feat, i) => (
                <div key={i} className="flex flex-col items-center gap-4 text-center">
                   <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-brand-orange border border-white/5">

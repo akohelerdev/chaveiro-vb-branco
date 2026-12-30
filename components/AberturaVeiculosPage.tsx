@@ -1,4 +1,4 @@
-﻿
+
 import React, { useEffect } from 'react';
 import { m } from 'framer-motion';
 import { 
@@ -37,7 +37,6 @@ const AberturaVeiculosPage: React.FC = () => {
     "/assets/prime/trabalho-05.jpg",
     "/assets/prime/trabalho-07.jpg",
     "/assets/prime/trabalho-11.jpg",
-    "/assets/prime/trabalho-13.jpg",
     "/assets/aistudio/chaveiro__14__81843189.webp",
     "/assets/aistudio/chaveiro__15__dda6cb28.webp",
     "/assets/aistudio/chaveiro__13__366ecc04.webp",
@@ -239,7 +238,7 @@ const AberturaVeiculosPage: React.FC = () => {
                   "RECUPERAÇÃO DE CHAVES DENTRO DO PORTA-MALAS",
                   "ABERTURA DE VEÍCULOS DE CARGA E VANS",
                   "EXTRAÇÃO DE CHAVE QUEBRADA NA FECHADURA",
-                  "SOLUÇÕES PARA CHAVES DE PRESENÇA E KEYLESS",
+                  "SOLUÇÕES PARA CHAVES DE PRESENÇA E KEYLESS"
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-4">
                     <div className="w-6 h-6 bg-brand-orange rounded-full flex items-center justify-center flex-shrink-0">
@@ -325,7 +324,7 @@ const AberturaVeiculosPage: React.FC = () => {
                { label: "CHAVEIRO IDENTIFICADO", icon: ShieldCheck },
                { label: "CHEGAMOS RÁPIDO", icon: Clock },
                { label: "TÉCNICA LIMPA", icon: Wrench },
-               { label: "AUTOMOTIVO & RESIDENCIAL", icon: Key },
+               { label: "AUTOMOTIVO & RESIDENCIAL", icon: Key }
              ].map((feat, i) => (
                <div key={i} className="flex flex-col items-center gap-4 text-center">
                   <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-brand-orange border border-white/5">

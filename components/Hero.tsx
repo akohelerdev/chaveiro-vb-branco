@@ -140,7 +140,7 @@ const Hero: React.FC = () => {
             src="/assets/aistudio/Chaveiro_Automotivo_e_Residencial_e7831e4e.webp" 
             alt="Chaveiro Automotivo e Residencial" 
             className="w-full h-full object-cover object-center max-w-none opacity-100 block animate-ken-burns"
-            loading="eager"
+            loading="eager" {...({ fetchpriority: "high" } as any)}
             decoding="async"
           />
           {/* Smooth Vertical Transitions - UX Top */}

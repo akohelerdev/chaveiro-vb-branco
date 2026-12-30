@@ -227,6 +227,10 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     seoDescription:
       'Chaveiro especializado em BMW: atendimento móvel para abertura de BMW trancada sem danos, codificação e programação de chave BMW, chave perdida e chave reserva.',
     images: [
+      '/marcas/bmw/whatsapp-image-2026-12-28-at-16.03.13.jpeg',
+      '/marcas/bmw/whatsapp-image-2026-12-28-at-16.03.14-1-.jpeg',
+      '/marcas/bmw/whatsapp-image-2026-12-28-at-16.03.14.jpeg',
+      '/marcas/bmw/whatsapp-image-2026-12-28-at-16.03.34-2-.jpeg',
       '/marcas/bmw/chaveiro_automotivo_10_.jpg',
       '/marcas/bmw/chaveiro_proximo_3_.jpg',
       '/marcas/bmw/img-20251101-wa0023.jpg',
@@ -408,6 +412,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     seoDescription:
       'Chaveiro especializado em Mercedes-Benz: atendimento móvel para abertura de Mercedes trancada sem danos, codificação e programação de chave Mercedes, chave perdida e chave reserva.',
     images: [
+      '/marcas/mercedes-benz/whatsapp-image-2026-12-28-at-16.03.43.jpeg',
       '/marcas/mercedes-benz/img-20251101-wa0004.jpg',
       '/marcas/mercedes-benz/img-20251101-wa0013.jpg',
       '/marcas/mercedes-benz/img-20251101-wa0058.jpg',
@@ -586,6 +591,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     seoDescription:
       'Chaveiro especializado em Audi: atendimento móvel para abertura de Audi trancado sem danos, codificação e programação de chave Audi, chave perdida e chave reserva.',
     images: [
+      '/marcas/audi/whatsapp-image-2026-12-28-at-16.03.53-1-.jpeg',
       '/marcas/audi/img-20251101-wa0005.jpg',
       '/marcas/audi/img-20251101-wa0010.jpg',
       '/marcas/audi/img-20251101-wa0041.jpg',
@@ -930,6 +936,15 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     seoDescription:
       'Chaveiro especializado em Volvo: atendimento móvel para abertura de Volvo trancado sem danos, codificação e programação de chave Volvo (XC40, XC60, XC90), perda total e chave reserva.',
     images: [
+      '/marcas/volvo/volvo.jpg',
+      '/marcas/volvo/whatsapp-image-2026-12-28-at-16.03.12.jpeg',
+      '/marcas/volvo/whatsapp-image-2026-12-28-at-16.03.15-1-.jpeg',
+      '/marcas/volvo/whatsapp-image-2026-12-28-at-16.03.19.jpeg',
+      '/marcas/volvo/screenshot_3.jpg',
+      '/marcas/volvo/screenshot_10.jpg',
+      '/marcas/volvo/screenshot_11.jpg',
+      '/marcas/volvo/screenshot_12.jpg',
+      '/marcas/volvo/screenshot_7.jpg',
       '/marcas/volvo/c40_screenshot_1.jpg',
       '/marcas/volvo/ex30_screenshot_1.jpg',
       '/marcas/volvo/s60_screenshot_1.jpg',
@@ -1104,7 +1119,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM VOLKSWAGEN",
     "heroTitle": "CHAVEIRO AUTOMOTIVO VOLKSWAGEN",
     "heroSubtitle": "Atendimento móvel para abertura de carro Volkswagen sem danos, além de codificação e programação de chave presencial Kessy, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Volkswagen (Polo, T-Cross, Nivus, Golf) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Volkswagen (como Polo, T-Cross, Nivus, Golf e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Polo",
       "T-Cross",
@@ -1310,7 +1325,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM GWM",
     "heroTitle": "CHAVEIRO AUTOMOTIVO GWM",
     "heroSubtitle": "Atendimento móvel para abertura de carro GWM sem danos, além de codificação e programação de chave presencial Smart Key e chave codificada híbrida/elétrica, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos GWM (Haval H6, Haval H6 GT, Ora 03, Tank 300) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha GWM (como Haval H6, Haval H6 GT, Ora 03, Tank 300 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Haval H6",
       "Haval H6 GT",
@@ -1488,7 +1503,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM TOYOTA",
     "heroTitle": "CHAVEIRO AUTOMOTIVO TOYOTA",
     "heroSubtitle": "Atendimento móvel para abertura de carro Toyota sem danos, além de codificação e programação de chave presencial Smart Key, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Toyota (Corolla, Corolla Cross, Hilux, SW4) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Toyota (como Corolla, Corolla Cross, Hilux, SW4 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Corolla",
       "Corolla Cross",
@@ -1675,7 +1690,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM HONDA",
     "heroTitle": "CHAVEIRO AUTOMOTIVO HONDA",
     "heroSubtitle": "Atendimento móvel para abertura de carro Honda sem danos, além de codificação e programação de chave presencial Smart Key, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Honda (Civic, HR-V, City, CR-V) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Honda (como Civic, HR-V, City, CR-V e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Civic",
       "HR-V",
@@ -1859,7 +1874,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM NISSAN",
     "heroTitle": "CHAVEIRO AUTOMOTIVO NISSAN",
     "heroSubtitle": "Atendimento móvel para abertura de carro Nissan sem danos, além de codificação e programação de chave presencial I-Key, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Nissan (Kicks, Versa, Sentra, Frontier) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Nissan (como Kicks, Versa, Sentra, Frontier e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Kicks",
       "Versa",
@@ -2043,7 +2058,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM FORD",
     "heroTitle": "CHAVEIRO AUTOMOTIVO FORD",
     "heroSubtitle": "Atendimento móvel para abertura de carro Ford sem danos, além de codificação e programação de chave presencial, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Ford (Ranger, Territory, Bronco Sport, Maverick) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Ford (como Ranger, Territory, Bronco Sport, Maverick e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Ranger",
       "Territory",
@@ -2233,7 +2248,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM HYUNDAI",
     "heroTitle": "CHAVEIRO AUTOMOTIVO HYUNDAI",
     "heroSubtitle": "Atendimento móvel para abertura de carro Hyundai sem danos, além de codificação e programação de chave presencial Smart Key, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Hyundai (HB20, Creta, Tucson, ix35) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Hyundai (como HB20, Creta, Tucson, ix35 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "HB20",
       "Creta",
@@ -2412,7 +2427,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM CHERY",
     "heroTitle": "CHAVEIRO AUTOMOTIVO CHERY",
     "heroSubtitle": "Atendimento móvel para abertura de carro Chery sem danos, além de codificação e programação de chave presencial Smart Key e chave codificada Caoa Chery, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Chery (Tiggo 5x, Tiggo 7, Tiggo 8, Arrizo 6) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Chery (como Tiggo 5x, Tiggo 7, Tiggo 8, Arrizo 6 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Tiggo 5x",
       "Tiggo 7",
@@ -2590,7 +2605,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM LEXUS",
     "heroTitle": "CHAVEIRO AUTOMOTIVO LEXUS",
     "heroSubtitle": "Atendimento móvel para abertura de carro Lexus sem danos, além de codificação e programação de chave presencial Smart Key Lexus, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Lexus (UX 250h, NX 350h, RX 500h, ES 300h) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Lexus (como UX 250h, NX 350h, RX 500h, ES 300h e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "UX 250h",
       "NX 350h",
@@ -2768,7 +2783,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM CHEVROLET",
     "heroTitle": "CHAVEIRO AUTOMOTIVO CHEVROLET",
     "heroSubtitle": "Atendimento móvel para abertura de carro Chevrolet sem danos, além de codificação e programação de chave presencial, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Chevrolet (Onix, Tracker, Cruze, S10) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Chevrolet (como Onix, Tracker, Cruze, S10 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Onix",
       "Tracker",
@@ -2954,7 +2969,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM RENAULT",
     "heroTitle": "CHAVEIRO AUTOMOTIVO RENAULT",
     "heroSubtitle": "Atendimento móvel para abertura de carro Renault sem danos, além de codificação e programação de cartão presencial Renault, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Renault (Kwid, Sandero, Logan, Duster) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Renault (como Kwid, Sandero, Logan, Duster e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Kwid",
       "Sandero",
@@ -3143,7 +3158,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM GEELY",
     "heroTitle": "CHAVEIRO AUTOMOTIVO GEELY",
     "heroSubtitle": "Atendimento móvel para abertura de carro Geely sem danos, além de codificação e programação de chave presencial Smart Key e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Geely (EX5, Geometry C, Coolray, Azkarra) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Geely (como EX5, Geometry C, Coolray, Azkarra e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "EX5",
       "Geometry C",
@@ -3321,7 +3336,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM FIAT",
     "heroTitle": "CHAVEIRO AUTOMOTIVO FIAT",
     "heroSubtitle": "Atendimento móvel para abertura de carro Fiat sem danos, além de codificação e programação de chave presencial Keyless, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Fiat (Pulse, Fastback, Toro, Strada) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Fiat (como Pulse, Fastback, Toro, Strada e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Pulse",
       "Fastback",
@@ -3506,7 +3521,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM JEEP",
     "heroTitle": "CHAVEIRO AUTOMOTIVO JEEP",
     "heroSubtitle": "Atendimento móvel para abertura de carro Jeep sem danos, além de codificação e programação de chave presencial Keyless Enter-N-Go e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Jeep (Compass, Renegade, Commander, Wrangler) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Jeep (como Compass, Renegade, Commander, Wrangler e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Compass",
       "Renegade",
@@ -3693,7 +3708,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM RAM",
     "heroTitle": "CHAVEIRO AUTOMOTIVO RAM",
     "heroSubtitle": "Atendimento móvel para abertura de carro Ram sem danos, além de codificação e programação de chave presencial Smart Key e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Ram (Rampage, Ram 1500, Ram 2500, Ram 3500) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Ram (como Rampage, Ram 1500, Ram 2500, Ram 3500 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Rampage",
       "Ram 1500",
@@ -3873,7 +3888,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM PEUGEOT",
     "heroTitle": "CHAVEIRO AUTOMOTIVO PEUGEOT",
     "heroSubtitle": "Atendimento móvel para abertura de carro Peugeot sem danos, além de codificação e programação de chave presencial, chave canivete e chave codificada PSA, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Peugeot (208, 2008, 3008, 308) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Peugeot (como 208, 2008, 3008, 308 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "208",
       "2008",
@@ -4056,7 +4071,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM CITROËN",
     "heroTitle": "CHAVEIRO AUTOMOTIVO CITROËN",
     "heroSubtitle": "Atendimento móvel para abertura de carro Citroën sem danos, além de codificação e programação de chave presencial, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Citroën (C3, C4 Cactus, Basalt, Aircross) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Citroën (como C3, C4 Cactus, Basalt, Aircross e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "C3",
       "C4 Cactus",
@@ -4239,7 +4254,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM MITSUBISHI",
     "heroTitle": "CHAVEIRO AUTOMOTIVO MITSUBISHI",
     "heroSubtitle": "Atendimento móvel para abertura de carro Mitsubishi sem danos, além de codificação e programação de chave presencial KOS e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Mitsubishi (L200 Triton, Eclipse Cross, Outlander, Pajero Sport) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Mitsubishi (como L200 Triton, Eclipse Cross, Outlander, Pajero Sport e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "L200 Triton",
       "Eclipse Cross",
@@ -4417,7 +4432,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM KIA",
     "heroTitle": "CHAVEIRO AUTOMOTIVO KIA",
     "heroSubtitle": "Atendimento móvel para abertura de carro Kia sem danos, além de codificação e programação de chave presencial Smart Key, chave canivete e chave codificada, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Kia (Sportage, Seltos, Niro, Cerato) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Kia (como Sportage, Seltos, Niro, Cerato e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Sportage",
       "Seltos",
@@ -4597,7 +4612,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM LAND ROVER",
     "heroTitle": "CHAVEIRO AUTOMOTIVO LAND ROVER",
     "heroSubtitle": "Atendimento móvel para abertura de carro Land Rover sem danos, além de codificação e programação de chave presencial Smart Key e chave codificada Land Rover, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Land Rover (Range Rover Evoque, Velar, Discovery Sport, Defender) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Land Rover (como Range Rover Evoque, Velar, Discovery Sport, Defender e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Range Rover Evoque",
       "Velar",
@@ -4775,7 +4790,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM JAGUAR",
     "heroTitle": "CHAVEIRO AUTOMOTIVO JAGUAR",
     "heroSubtitle": "Atendimento móvel para abertura de carro Jaguar sem danos, além de codificação e programação de chave presencial Smart Key Jaguar, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Jaguar (F-Pace, E-Pace, XE, XF) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Jaguar (como F-Pace, E-Pace, XE, XF e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "F-Pace",
       "E-Pace",
@@ -4962,7 +4977,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM MINI",
     "heroTitle": "CHAVEIRO AUTOMOTIVO MINI",
     "heroSubtitle": "Atendimento móvel para abertura de carro Mini sem danos, além de codificação e programação de chave presencial Comfort Access e chave codificada Mini, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos Mini (Cooper, Cooper S, Countryman, Clubman) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha Mini (como Cooper, Cooper S, Countryman, Clubman e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "Cooper",
       "Cooper S",
@@ -5145,7 +5160,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM CAOA CHANGAN",
     "heroTitle": "CHAVEIRO AUTOMOTIVO CAOA CHANGAN",
     "heroSubtitle": "Atendimento móvel para abertura de carro CAOA Changan sem danos, além de codificação e programação de chave presencial Smart Key, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos CAOA Changan (UNI-T, CS55, CS55 PHEV, CS35 Plus, CS75) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha CAOA Changan (como UNI-T, CS55, CS55 PHEV, CS35 Plus, CS75 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "UNI-T",
       "CS55",
@@ -5323,7 +5338,7 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
     "badge": "CHAVEIRO ESPECIALIZADO EM JAC",
     "heroTitle": "CHAVEIRO AUTOMOTIVO JAC",
     "heroSubtitle": "Atendimento móvel para abertura de carro JAC sem danos, além de codificação e programação de chave presencial Smart Key e chave codificada elétrica/diesel, confecção em caso de perda total e cópia de chave reserva com equipamentos especializados.",
-    "technicalHighlight": "Atendimento especializado em veículos JAC (E-JS1, E-JS4, Hunter, T40, T60) com garantia e teste completo no veículo.",
+    "technicalHighlight": "Atendimento especializado para toda a linha JAC (como E-JS1, E-JS4, Hunter, T40, T60 e demais modelos da marca) com garantia e teste completo no veículo.",
     "models": [
       "E-JS1",
       "E-JS4",
@@ -5492,7 +5507,125 @@ export const BRAND_LANDING_PAGES: BrandLandingConfig[] = [
         "answer": "Não. Somos um chaveiro automotivo independente especializado em veículos JAC nacionais e importados, oferecendo atendimento dedicado e ótimo custo-benefício."
       }
     ]
-  }
+  },
+  {
+    id: 'suzuki',
+    slug: 'chaveiro-suzuki',
+    path: '/chaveiro-suzuki',
+    name: 'Suzuki',
+    badge: 'CHAVEIRO ESPECIALIZADO EM SUZUKI',
+    heroTitle: 'CHAVEIRO AUTOMOTIVO SUZUKI',
+    heroSubtitle:
+      'Atendimento móvel para abertura de carro Suzuki sem danos, além de codificação e programação de chave presencial, confecção em caso de perda total e cópia de chave reserva com equipamentos de alta precisão.',
+    technicalHighlight: 'Atendimento especializado em veículos Suzuki e chaves presenciais com acabamento de padrão original.',
+    models: ['Vitara', 'Grand Vitara', 'Jimny', 'Jimny Sierra', 'S-Cross', 'Swift', 'SX4'],
+    whatsappMessage:
+      'Olá! Preciso de um chaveiro automotivo especializado em Suzuki. Pode me ajudar?',
+    seoTitlePrefix: 'Chaveiro Automotivo Suzuki 24h | Abertura e Codificação de Chave',
+    seoDescription:
+      'Chaveiro especializado em Suzuki: atendimento móvel para abertura de Suzuki trancado sem danos, codificação e programação de chave Suzuki, perda total sem a original e chave reserva.',
+    images: [
+      '/marcas/suzuki/whatsapp-image-2026-12-28-at-16.03.48-2-.jpeg',
+      ...GALLERY_IMAGES
+    ],
+    videos: [],
+    testimonials: [
+      {
+        id: 901,
+        name: 'Carlos Eduardo M.',
+        location: 'Atendimento Local',
+        image: '/logo.png',
+        text: 'Perdi a chave do meu Suzuki e o atendimento no local foi rápido e impecável. Chave codificada na hora.',
+        rating: 5,
+      },
+    ],
+    services: [
+      {
+        title: 'Abertura de Suzuki Sem Danos',
+        description: 'Destravamento técnico especializado para veículos Suzuki sem riscos ou danos à lataria e fechadura.',
+        highlights: ['Atendimento móvel 24h', 'Sem danos à pintura ou vidro', 'Equipamento profissional'],
+      },
+      {
+        title: 'Codificação e Chave Presencial',
+        description: 'Programação de chave presencial (Smart Key), canivete e transponder para toda a linha Suzuki.',
+        highlights: ['Chave presencial e canivete', 'Programação no local', 'Teste completo de partida'],
+      },
+      {
+        title: 'Perda Total e Chave Reserva',
+        description: 'Confecção de chave do zero mesmo sem a original e cópia preventiva com acabamento padrão original.',
+        highlights: ['Solução sem chave original', 'Cópia reserva rápida', 'Garantia de funcionamento'],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Vocês fazem chave para Suzuki mesmo sem a chave original?',
+        answer: 'Sim! Realizamos a abertura, corte da lâmina e codificação completa da nova chave Suzuki no local.',
+      },
+      {
+        question: 'Quanto tempo leva para codificar uma chave Suzuki?',
+        answer: 'Na maioria dos modelos Suzuki, o serviço completo é feito no local em cerca de 40 a 90 minutos.',
+      },
+    ],
+  },
+  {
+    id: 'subaru',
+    slug: 'chaveiro-subaru',
+    path: '/chaveiro-subaru',
+    name: 'Subaru',
+    badge: 'CHAVEIRO ESPECIALIZADO EM SUBARU',
+    heroTitle: 'CHAVEIRO AUTOMOTIVO SUBARU',
+    heroSubtitle:
+      'Atendimento móvel para abertura de carro Subaru sem danos, além de codificação e programação de chave presencial, confecção em caso de perda total e cópia de chave reserva com equipamentos de alta precisão.',
+    technicalHighlight: 'Atendimento especializado em veículos Subaru e chaves presenciais com acabamento de padrão original.',
+    models: ['Forester', 'XV', 'Outback', 'Impreza', 'WRX', 'Legacy', 'Crosstrek'],
+    whatsappMessage:
+      'Olá! Preciso de um chaveiro automotivo especializado em Subaru. Pode me ajudar?',
+    seoTitlePrefix: 'Chaveiro Automotivo Subaru 24h | Abertura e Codificação de Chave',
+    seoDescription:
+      'Chaveiro especializado em Subaru: atendimento móvel para abertura de Subaru trancado sem danos, codificação e programação de chave Subaru, perda total sem a original e chave reserva.',
+    images: [
+      '/marcas/subaru/whatsapp-image-2026-12-28-at-16.03.32-1-.jpeg',
+      ...GALLERY_IMAGES
+    ],
+    videos: [],
+    testimonials: [
+      {
+        id: 901,
+        name: 'Carlos Eduardo M.',
+        location: 'Atendimento Local',
+        image: '/logo.png',
+        text: 'Perdi a chave do meu Subaru e o atendimento no local foi rápido e impecável. Chave codificada na hora.',
+        rating: 5,
+      },
+    ],
+    services: [
+      {
+        title: 'Abertura de Subaru Sem Danos',
+        description: 'Destravamento técnico especializado para veículos Subaru sem riscos ou danos à lataria e fechadura.',
+        highlights: ['Atendimento móvel 24h', 'Sem danos à pintura ou vidro', 'Equipamento profissional'],
+      },
+      {
+        title: 'Codificação e Chave Presencial',
+        description: 'Programação de chave presencial (Smart Key), canivete e transponder para toda a linha Subaru.',
+        highlights: ['Chave presencial e canivete', 'Programação no local', 'Teste completo de partida'],
+      },
+      {
+        title: 'Perda Total e Chave Reserva',
+        description: 'Confecção de chave do zero mesmo sem a original e cópia preventiva com acabamento padrão original.',
+        highlights: ['Solução sem chave original', 'Cópia reserva rápida', 'Garantia de funcionamento'],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Vocês fazem chave para Subaru mesmo sem a chave original?',
+        answer: 'Sim! Realizamos a abertura, corte da lâmina e codificação completa da nova chave Subaru no local.',
+      },
+      {
+        question: 'Quanto tempo leva para codificar uma chave Subaru?',
+        answer: 'Na maioria dos modelos Subaru, o serviço completo é feito no local em cerca de 40 a 90 minutos.',
+      },
+    ],
+  },
 ];
 
 export const getBrandByPath = (pathname: string): BrandLandingConfig | undefined => {

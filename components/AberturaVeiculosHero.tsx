@@ -16,7 +16,7 @@ export const AberturaVeiculosHero: React.FC = () => {
     <section className="relative min-h-[95vh] flex flex-col pt-32 pb-2 bg-[#030712] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <img 
+        <img loading="lazy" decoding="async" 
           src={bgImage}
           alt="Carro trancado com chave dentro"
           className="w-full h-full object-cover object-center"

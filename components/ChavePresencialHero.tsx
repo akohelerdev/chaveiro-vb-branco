@@ -16,7 +16,7 @@ export const ChavePresencialHero: React.FC = () => {
 
   return (
     <section className="relative pt-36 pb-0 bg-brand-slate overflow-hidden">
-      <img 
+      <img loading="lazy"  
         src={bgImage}
         alt=""
         className="absolute inset-0 w-full h-full object-cover z-0"

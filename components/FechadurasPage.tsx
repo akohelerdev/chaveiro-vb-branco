@@ -54,7 +54,7 @@ const FechadurasPage: React.FC = () => {
     <div className="bg-[#030712] min-h-screen text-gray-100">
       {/* HERO SECTION */}
       <section className="relative pt-32 pb-40 px-4 md:px-8 bg-slate-950 overflow-hidden">
-        <img 
+        <img loading="lazy"  
           src={bgImage} 
           alt="Troca de Fechaduras" 
           fetchpriority="high"

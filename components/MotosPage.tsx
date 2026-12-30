@@ -31,6 +31,16 @@ const MotosPage: React.FC = () => {
   const bgImage = "/assets/aistudio/chaveiro_para_motos_2578faaa.webp";
 
   const motoGallery = [
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.28-1-.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.28-3-.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.28.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.29.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.32-2-.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.32.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.33-1-.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.33-3-.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.33.jpeg",
+    "/assets/motos/whatsapp-image-2026-12-28-at-16.03.49-2-.jpeg",
     "/assets/motos/moto_chave_2.jpg",
     "/assets/motos/moto_chave_3.jpg",
     "/assets/motos/moto_chave_4.jpg",
@@ -56,7 +66,7 @@ const MotosPage: React.FC = () => {
     <div className="bg-[#050A15] text-white font-sans selection:bg-brand-orange selection:text-brand-slate">
       {/* HERO SECTION */}
       <section className="relative pt-36 pb-12 md:pb-20 px-4 md:px-8 bg-brand-slate overflow-hidden">
-        <img 
+        <img loading="lazy"  
           src={bgImage} 
           alt="Chaveiro para Motos" 
           fetchpriority="high"

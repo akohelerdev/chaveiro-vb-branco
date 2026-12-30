@@ -1,4 +1,4 @@
-﻿import { Key, Car, Wrench, Shield, Home, Clock, MapPin, Star, Bike, Unlock, ShieldCheck } from 'lucide-react';
+import { Key, Car, Wrench, Shield, Home, Clock, MapPin, Star, Bike, Unlock, ShieldCheck } from 'lucide-react';
 import { ServiceItem, Testimonial, Stat, FaqItem } from './types';
 
 
@@ -97,8 +97,7 @@ export const PRIME_GALLERY_ODD = [
   "/assets/prime/trabalho-01.jpg",
   "/assets/prime/trabalho-05.jpg",
   "/assets/prime/trabalho-07.jpg",
-  "/assets/prime/trabalho-11.jpg",
-  "/assets/prime/trabalho-13.jpg"
+  "/assets/prime/trabalho-11.jpg"
 ];
 
 export const PRIME_GALLERY_EVEN = [
@@ -245,7 +244,7 @@ export const FECHADURAS_TESTIMONIALS: Testimonial[] = [
 export const STATS: Stat[] = [
   { id: 1, value: "Centenas", label: "de Clientes Atendidos", icon: Key },
   { id: 2, value: "Qualidade", label: "e Profissionalismo", icon: Shield },
-  { id: 3, value: "5.0", label: "Avaliação Média", icon: Star },
+  { id: 3, value: "5.0", label: "Avaliação Média", icon: Star }
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [

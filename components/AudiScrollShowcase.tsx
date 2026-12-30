@@ -108,7 +108,7 @@ export const AudiScrollShowcase: React.FC<AudiScrollShowcaseProps> = ({ brand })
                     style={{ left: logoLeft }}
                     className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-white to-slate-200 border-[3px] border-yellow-400 shadow-[0_0_28px_rgba(245,184,0,0.8)] flex items-center justify-center p-1.5 will-change-transform"
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={brandLogo}
                       alt={`Logo ${brand.name}`}
                       className="w-full h-full object-contain scale-110"

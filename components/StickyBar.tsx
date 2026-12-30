@@ -105,7 +105,7 @@ const StickyBar: React.FC<StickyBarProps> = ({ activeBrandName, activeBrandLogo,
 
         {activeBrandLogo && isPastHero && (
           <div className="flex-1 flex flex-col items-center justify-center gap-0.5 px-1 pointer-events-none">
-            <img
+            <img loading="lazy" 
               src={activeBrandLogo}
               alt={activeBrandName || 'Logo da montadora'}
               width="48"
