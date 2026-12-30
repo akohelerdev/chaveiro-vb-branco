@@ -80,21 +80,7 @@ export const AutomotiveBrandsGrid: React.FC<AutomotiveBrandsGridProps> = ({
                 whileTap={{ scale: 0.94 }}
                 className="group relative flex items-center justify-center p-1 bg-transparent border-0 outline-none cursor-pointer"
               >
-                {slug === 'suzuki' ? (
-                  <svg viewBox="0 0 120 80" className="w-20 h-14 sm:w-24 sm:h-16 md:w-28 md:h-20 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] group-hover:drop-shadow-[0_0_18px_rgba(245,158,11,0.65)] transition-all duration-300" aria-label="Suzuki">
-                    <path d="M60 6L96 28L76 40L96 52L60 74L24 52L44 40L24 28L60 6Z" fill="#e11d48" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
-                  </svg>
-                ) : slug === 'subaru' ? (
-                  <svg viewBox="0 0 120 72" className="w-20 h-14 sm:w-24 sm:h-16 md:w-28 md:h-20 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] group-hover:drop-shadow-[0_0_18px_rgba(245,158,11,0.65)] transition-all duration-300" aria-label="Subaru">
-                    <ellipse cx="60" cy="36" rx="54" ry="30" fill="#1d4ed8" stroke="#e2e8f0" strokeWidth="4" />
-                    <polygon points="38,20 42,31 53,35 42,39 38,50 34,39 23,35 34,31" fill="#ffffff" />
-                    <polygon points="62,15 64,21 70,23 64,25 62,31 60,25 54,23 60,21" fill="#ffffff" />
-                    <polygon points="80,22 82,27 87,29 82,31 80,36 78,31 73,29 78,27" fill="#ffffff" />
-                    <polygon points="65,36 67,41 72,43 67,45 65,50 63,45 58,43 63,41" fill="#ffffff" />
-                    <polygon points="84,38 86,43 91,45 86,47 84,52 82,47 77,45 82,43" fill="#ffffff" />
-                    <polygon points="75,48 77,52 81,54 77,56 75,60 73,56 69,54 73,52" fill="#ffffff" />
-                  </svg>
-                ) : slug === 'gwm' ? (
+                {slug === 'gwm' ? (
                   <span className="font-bebas text-3xl sm:text-4xl md:text-5xl tracking-[0.12em] text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)] group-hover:text-amber-400 transition-colors select-none">
                     GWM
                   </span>
