@@ -14,3 +14,12 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+// Proteção contra chunk antigo após novo deploy (evita tela branca)
+window.addEventListener('vite:preloadError', () => {
+  const key = 'vite_preload_reload';
+  if (!sessionStorage.getItem(key)) {
+    sessionStorage.setItem(key, '1');
+    window.location.reload();
+  }
+});
